@@ -283,3 +283,25 @@ dialog>p{color:var(--muted);margin-bottom:13px}
   .timeline summary,.timeline-body{padding-inline:10px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+.lesson-editor label,.import-review label{display:block;font-size:.9rem;font-weight:600}
+.lesson-editor textarea,.lesson-copy{white-space:pre-wrap;overflow-wrap:anywhere}
+.lesson-copy{word-break:normal}
+.lesson-editor input:not([type=file]),.lesson-editor select,.import-review select{display:block;width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);padding:8px 10px;font-size:16px}
+.lesson-editor textarea,.lesson-editor input,.lesson-editor select,.import-review select{margin:4px 0 10px}
+.lesson-editor h2{margin:18px 0 8px}
+.editor-field,.editor-item{min-width:0}
+.editor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:0 12px}
+.editor-item{border:1px solid var(--line);border-radius:8px;margin:0 0 10px;padding:10px 12px 12px}
+.editor-item legend{color:var(--muted);padding:0 5px}
+.editor-optional{margin:15px 0}
+.editor-optional summary,.import-review summary{cursor:pointer;min-height:44px;padding:9px 0;color:var(--gold)}
+.lesson-editor .button+label{margin-top:12px}
+.lesson-management-actions{margin-top:auto;margin-bottom:0}
+.import-preview-header{padding-top:8px;padding-bottom:0}
+.import-review h4{margin:9px 0 0}
+.import-review .import-outcome{color:var(--gold);margin-bottom:0}
+.import-review code,.lesson-editor code{overflow-wrap:anywhere}
+.import-matches{overflow-wrap:anywhere}
+.import-review h3,.lesson-editor h2,.content-card h2,.page-heading h1,.card-meta,.tag{overflow-wrap:anywhere}
+.button:disabled{opacity:.5;cursor:default}

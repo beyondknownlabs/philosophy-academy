@@ -1,9 +1,10 @@
 // Change VERSION whenever a file in FILES changes. See the README.
-const VERSION = 'v3';
+const VERSION = 'v4';
 const PREFIX = 'philosophy-academy-' + self.registration.scope + '-';
 const CACHE = PREFIX + VERSION;
 const FILES = [
   './index.html', './styles.css', './app.js', './content.js', './manifest.webmanifest',
+  './lesson-data.js', './lesson-manager.js', './lesson-import-template.json',
   './assets/epicurus.webp', './assets/dm-sans.woff2', './assets/playfair.woff2',
   './assets/playfair-italic.woff2', './assets/icon-180.png', './assets/icon-192.png',
   './assets/icon-512.png'
@@ -29,6 +30,7 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   url.search = '';
+  url.hash = '';
   if (request.mode === 'navigate' && (url.href === scope || url.href === indexURL)) {
     event.respondWith(caches.open(CACHE).then(cache => cache.match(indexURL)).then(response => response || fetch(request)));
   } else if (assets.has(url.href)) {

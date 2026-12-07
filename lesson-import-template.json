@@ -1,0 +1,26 @@
+{
+  "lessons": [
+    {
+      "id": "plato-forms-and-explanation",
+      "title": "Forms and the Problem of Explanation",
+      "name": "Plato",
+      "era": "Ancient",
+      "theme": "Reality",
+      "level": "Advanced",
+      "minutes": 10,
+      "summary": "Consider what Plato's Forms are meant to explain and what a theory of participation would need to show.",
+      "sections": [
+        ["A stable standard", "Plato's Phaedo distinguishes the Equal itself from particular things that appear equal. Particular examples can fall short of the standard by which we judge them."],
+        ["A question for the theory", "If a particular thing is equal by participating in the Equal itself, we still need to understand what participation consists in and how it explains the thing's character."]
+      ],
+      "prompt": "What makes a single example an imperfect instance of a standard?",
+      "reading": ["Plato, Phaedo, 74a–75b", "Plato, Parmenides, 130e–135d"],
+      "related": ["plato"],
+      "relatedPhilosophers": ["aristotle"],
+      "concepts": ["Forms"],
+      "quiz": [
+        ["What is one role of the Equal itself in the Phaedo?", ["To define a sense organ", "To provide a standard for judging equal-looking examples"], 1, "The Equal itself is the standard against which imperfect examples are judged."]
+      ]
+    }
+  ]
+}

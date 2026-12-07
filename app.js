@@ -29,58 +29,81 @@ const icons = {
 const icon = (name, size = 20) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
 const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const slug = value => value.toLowerCase().replaceAll(' ', '-');
-const lessonById = Object.fromEntries(LESSONS.map(lesson => [lesson.id, lesson]));
-const timeline = [...LESSONS, ...EXTRA_EVENTS].sort((a, b) => a.year - b.year);
-const chronological = timeline.filter(entry => entry.id);
-const themes = [...new Set(LESSONS.map(lesson => lesson.theme))].sort();
 const main = document.querySelector('#main');
 const overlay = document.querySelector('#overlay');
 const key = 'philosophy-academy.study.v1';
-const emptyState = () => ({version: 1, theme: 'dark', bookmarks: [], completed: [], notes: {}, quizzes: {}, last: null});
-
-function validateBackup(data) {
-  const isObject = value => value && typeof value === 'object' && !Array.isArray(value);
-  const validId = value => typeof value === 'string' && /^[a-z][a-z0-9-]{0,79}$/.test(value);
-  if (!isObject(data) || data.version !== 1 || !['light', 'dark'].includes(data.theme)) throw new Error('This file is not a Philosophy Academy backup.');
-  const {bookmarks, completed, notes, quizzes, last} = data;
-  if (![bookmarks, completed].every(list => Array.isArray(list) && list.every(validId)) ||
-      !isObject(notes) || !Object.entries(notes).every(([id, note]) => validId(id) && typeof note === 'string' && note.length <= 6000) ||
-      !isObject(quizzes) || !Object.entries(quizzes).every(([id, score]) =>
-        validId(id) && isObject(score) && Number.isInteger(score.correct) && Number.isInteger(score.total) &&
-        score.total > 0 && score.correct >= 0 && score.correct <= score.total) ||
-      (last !== null && !validId(last))) throw new Error('The backup contains invalid study data.');
-  return {version: 1, theme: data.theme, bookmarks: [...new Set(bookmarks)], completed: [...new Set(completed)], notes, quizzes, last};
-}
-
-let state = emptyState();
+let state = {version: 2, theme: 'dark', bookmarks: [], completed: [], notes: {}, quizzes: {}, last: null, importedLessons: []};
 let storageIssue = false;
+let storedStudyData;
 try {
-  const existing = localStorage.getItem(key);
-  if (existing) state = validateBackup(JSON.parse(existing));
+  storedStudyData = localStorage.getItem(key);
+  if (storedStudyData) state = validateBackup(JSON.parse(storedStudyData));
 } catch {
   storageIssue = true;
 }
 
+let lessons, lessonById, chronological, timeline, themes, profiles, profileById, profileByName, searchItems;
+
+function refreshCatalog() {
+  lessons = [...LESSONS, ...state.importedLessons];
+  lessonById = Object.assign(Object.create(null), Object.fromEntries(lessons.map(lesson => [lesson.id, lesson])));
+  chronological = [...lessons].sort((a, b) => (a.year ?? Infinity) - (b.year ?? Infinity));
+  timeline = [...chronological.filter(lesson => lesson.year !== undefined), ...EXTRA_EVENTS].sort((a, b) => a.year - b.year);
+  themes = [...new Set(lessons.map(lesson => lesson.theme))].sort();
+  profileById = new Map();
+  profileByName = new Map();
+  for (const lesson of lessons) {
+    const name = nameKey(lesson.name);
+    let profile = profileById.get(lesson.philosopherId) || profileByName.get(name);
+    if (!profile) {
+      const id = builtInIds.has(lesson.id) ? lesson.id : 'person/' + encodeURIComponent(name);
+      profile = {id, main: lesson, lessons: []};
+      profileByName.set(name, profile);
+      profileById.set(id, profile);
+    }
+    profile.lessons.push(lesson);
+    profileById.set(lesson.id, profile);
+  }
+  profiles = [...profileByName.values()].sort((a, b) => (a.main.year ?? Infinity) - (b.main.year ?? Infinity));
+  searchItems = [
+    ...lessons.map(lesson => ({category:'Lessons', title:lesson.title, description:lesson.summary, url:'lesson/' + lesson.id,
+      terms:[lesson.name,profileById.get(lesson.id).main.name,lesson.era,lesson.theme,lessonLevel(lesson),lesson.sections,lesson.reading,lesson.concepts,lesson.relatedPhilosophers]})),
+    ...profiles.map(({id, main: person}) => ({category:'Philosophers', title:person.name, description:person.bio, url:'philosopher/' + id, terms:[person.era,person.place,person.dates]})),
+    ...SCHOOLS.map(([title,era,description]) => ({category:'Schools', title, description, url:'school/' + slug(title), terms:[era]})),
+    ...CONCEPTS.map(([title,theme,description]) => ({category:'Concepts', title, description, url:'concept/' + slug(title), terms:[theme]}))
+  ];
+}
+
+refreshCatalog();
+
 function save(next) {
   try {
-    localStorage.setItem(key, JSON.stringify(next));
+    if (localStorage.getItem(key) !== storedStudyData) {
+      notify('Study data changed in another window. Export any unsaved work, then reopen the app and try again.');
+      return false;
+    }
+    const serialized = JSON.stringify(next);
+    localStorage.setItem(key, serialized);
+    storedStudyData = serialized;
+    const catalogChanged = state.importedLessons !== next.importedLessons;
     state = next;
+    if (catalogChanged) refreshCatalog();
     storageIssue = false;
     return true;
   } catch {
     storageIssue = true;
-    notify('This browser could not save your changes. Your previous study data is still in memory.');
+    notify('This device could not save your changes. Your previous study data is intact.');
     return false;
   }
 }
 
 const sections = [
   ['Study space', [['home','home','Dashboard'],['philosophers','people','Philosophers'],['schools','layers','Schools & movements'],['timeline','clock','Historical timeline'],['concepts','spark','Concepts & arguments']]],
-  ['My learning', [['library','book','Lesson library'],['quizzes','quiz','Quizzes'],['bookmarks','bookmark','Bookmarks'],['notes','note','Personal notes'],['progress','chart','Learning progress']]]
+  ['My learning', [['library','book','Lesson library'],['quizzes','quiz','Quizzes'],['bookmarks','bookmark','Bookmarks'],['notes','note','Personal notes'],['progress','chart','Learning progress'],['import','upload','Import lesson'],['manage','settings','Manage lessons']]]
 ];
 const labels = Object.fromEntries(sections.flatMap(([, links]) => links.map(([page,, label]) => [page,label])));
-Object.assign(labels, {settings: 'Settings & backup', lesson: 'Lesson library', philosopher: 'Philosophers', school: 'Schools & movements', concept: 'Concepts & arguments', quiz: 'Quizzes'});
-const parentPage = {lesson:'library', philosopher:'philosophers', school:'schools', concept:'concepts', quiz:'quizzes'};
+Object.assign(labels, {settings: 'Settings & backup', lesson: 'Lesson library', philosopher: 'Philosophers', school: 'Schools & movements', concept: 'Concepts & arguments', quiz: 'Quizzes', edit: 'Manage lessons'});
+const parentPage = {lesson:'library', philosopher:'philosophers', school:'schools', concept:'concepts', quiz:'quizzes', edit:'manage'};
 const brand = `<span class="brand-mark">${icon('temple', 23)}</span><span>Philosophy<span class="brand-subtitle">Academy</span></span>`;
 document.querySelector('#brand').innerHTML = brand;
 document.querySelector('#mobile-brand').innerHTML = brand;
@@ -89,7 +112,7 @@ document.querySelector('#search-trigger').setAttribute('aria-label', 'Search the
 
 let route = [];
 let quizSession;
-let filters = {era: '', theme: '', status: ''};
+let filters = {era: '', theme: '', status: '', level: ''};
 let searchCategory = 'all';
 let focusBeforeDialog;
 let toastTimer;
@@ -133,16 +156,17 @@ function renderNavigation(page) {
   document.querySelector('#breadcrumb').innerHTML = `<span>Study space</span>${icon('chevron', 13)}<strong>${labels[page] || 'Dashboard'}</strong>`;
 }
 
-const pageHeading = (label,title,description) => `<section class="page-heading"><p class="eyebrow">${label}</p><h1>${title}</h1><p>${description}</p></section>`;
-const link = (href, text, primary = false) => `<a class="button ${primary ? 'primary' : 'secondary'}" href="#${href}">${text}${icon('right',17)}</a>`;
+const pageHeading = (label,title,description) => `<section class="page-heading"><p class="eyebrow">${escapeHTML(label)}</p><h1>${escapeHTML(title)}</h1><p>${escapeHTML(description)}</p></section>`;
+const link = (href, text, primary = false) => `<a class="button ${primary ? 'primary' : 'secondary'}" href="#${href}">${escapeHTML(text)}${icon('right',17)}</a>`;
 const empty = message => `<div class="empty">${message}</div>`;
-const knownCompleted = () => LESSONS.filter(lesson => state.completed.includes(lesson.id)).length;
-const progressPercent = () => Math.round(knownCompleted() / LESSONS.length * 100);
-const knownQuizScores = () => LESSONS.map(lesson => state.quizzes[lesson.id]).filter(Boolean);
-const knownNotes = () => LESSONS.filter(lesson => state.notes[lesson.id]);
+const knownCompleted = () => lessons.filter(lesson => state.completed.includes(lesson.id)).length;
+const progressPercent = () => Math.round(knownCompleted() / lessons.length * 100);
+const knownQuizScores = () => lessons.map(lesson => state.quizzes[lesson.id]).filter(Boolean);
+const knownNotes = () => lessons.filter(lesson => state.notes[lesson.id]);
 
 function dashboard() {
-  const featured = lessonById[state.last] || lessonById.epicurus;
+  const last = state.last ? lessonById[state.last] : undefined;
+  const featured = last || lessonById.epicurus;
   const topics = [
     ['philosophers','people','Philosophers','Meet the thinkers who shaped the Western tradition.'],
     ['schools','layers','Schools & movements','Follow the traditions and debates that connect them.'],
@@ -154,19 +178,19 @@ function dashboard() {
       <section class="hero ${featured.id === 'epicurus' ? 'has-bust' : ''}" aria-labelledby="featured-title">
         <div class="hero-orbit" aria-hidden="true"></div>
         ${featured.id === 'epicurus' ? '<img class="hero-art" width="530" height="828" src="./assets/epicurus.webp" alt="">' : `<div class="hero-symbol">${icon('temple',164)}</div>`}
-        <div class="hero-body"><p class="eyebrow"><span class="dot"></span>${state.last ? 'Continue learning' : 'Featured lesson'}</p>
+        <div class="hero-body"><p class="eyebrow"><span class="dot"></span>${last ? 'Continue learning' : 'Featured lesson'}</p>
           <p class="hero-meta">${featured.era} philosophy <span>•</span> ${featured.minutes} min</p>
-          <h2 id="featured-title">${featured.title}</h2><p class="hero-description">${featured.summary}</p>
-          ${link('lesson/' + featured.id, state.completed.includes(featured.id) ? 'Revisit lesson' : state.last ? 'Continue lesson' : 'Start lesson', true)}
+          <h2 id="featured-title">${escapeHTML(featured.title)}</h2><p class="hero-description">${escapeHTML(featured.summary)}</p>
+          ${link('lesson/' + featured.id, state.completed.includes(featured.id) ? 'Revisit lesson' : last ? 'Continue lesson' : 'Start lesson', true)}
         </div>
       </section>
       <section class="progress-card panel" aria-labelledby="progress-card-title">
         <div class="progress-heading"><span class="tile-icon">${icon('chart', 19)}</span><h2 id="progress-card-title">Your progress</h2></div>
-        <div class="progress-count"><strong>${knownCompleted()}</strong><span> / ${LESSONS.length} lessons</span></div>
-        <progress value="${knownCompleted()}" max="${LESSONS.length}" aria-label="Lessons complete"></progress>
+        <div class="progress-count"><strong>${knownCompleted()}</strong><span> / ${lessons.length} lessons</span></div>
+        <progress value="${knownCompleted()}" max="${lessons.length}" aria-label="Lessons complete"></progress>
         <p class="progress-caption"><span>Lessons completed</span><strong>${progressPercent()}%</strong></p>
         <div class="progress-mini"><span>${icon('quiz', 16)} Quizzes taken</span><strong>${knownQuizScores().length}</strong></div>
-        <div class="progress-mini"><span>${icon('bookmark', 16)} Bookmarks</span><strong>${LESSONS.filter(l => state.bookmarks.includes(l.id)).length}</strong></div>
+        <div class="progress-mini"><span>${icon('bookmark', 16)} Bookmarks</span><strong>${lessons.filter(l => state.bookmarks.includes(l.id)).length}</strong></div>
         <a class="text-link" href="#progress">View progress ${icon('right',16)}</a>
       </section>
     </div>
@@ -177,33 +201,34 @@ function dashboard() {
 }
 
 function optionPills(values, key, allLabel) {
-  return `<div class="pills" aria-label="Filter by ${key}">${['', ...values].map(value => `<button data-action="filter" data-filter="${key}" data-value="${value}" aria-pressed="${filters[key] === value}">${value || allLabel}</button>`).join('')}</div>`;
+  return `<div class="pills" aria-label="Filter by ${key}">${['', ...values].map(value => `<button data-action="filter" data-filter="${key}" data-value="${escapeHTML(value)}" aria-pressed="${filters[key] === value}">${escapeHTML(value || allLabel)}</button>`).join('')}</div>`;
 }
 
 function lessonCard(lesson) {
   const saved = state.bookmarks.includes(lesson.id);
-  return `<article class="panel content-card"><div class="card-meta"><span class="tag">${lesson.theme}</span><button class="icon-button bookmark-button" data-action="bookmark" data-id="${lesson.id}" aria-label="Bookmark ${lesson.name} lesson" aria-pressed="${saved}">${icon('bookmark',19)}</button></div>
-    <h2><a href="#lesson/${lesson.id}">${lesson.title}</a></h2><p>${lesson.summary}</p>
-    <div class="card-footer"><span>${lesson.era} · ${lesson.minutes} min</span>${state.completed.includes(lesson.id) ? `<span class="done">${icon('check',15)} Complete</span>` : ''}</div></article>`;
+  return `<article class="panel content-card"><div class="card-meta"><span class="tag">${escapeHTML(lesson.theme)}</span><button class="icon-button bookmark-button" data-action="bookmark" data-id="${lesson.id}" aria-label="Bookmark ${escapeHTML(lesson.name)} lesson" aria-pressed="${saved}">${icon('bookmark',19)}</button></div>
+    <h2><a href="#lesson/${lesson.id}">${escapeHTML(lesson.title)}</a></h2><p>${escapeHTML(lesson.summary)}</p>
+    <div class="card-footer"><span>${builtInIds.has(lesson.id) ? '' : lessonLevel(lesson) + ' · '}${escapeHTML(lesson.era)} · ${lesson.minutes} min</span>${state.completed.includes(lesson.id) ? `<span class="done">${icon('check',15)} Complete</span>` : ''}</div></article>`;
 }
 
 function library(page) {
   const bookmarks = page === 'bookmarks';
   const visible = chronological.filter(lesson => bookmarks ? state.bookmarks.includes(lesson.id) :
     (!filters.era || lesson.era === filters.era) && (!filters.theme || lesson.theme === filters.theme) &&
-    (!filters.status || state.completed.includes(lesson.id) === (filters.status === 'Completed')));
+    (!filters.status || state.completed.includes(lesson.id) === (filters.status === 'Completed')) &&
+    (!filters.level || lessonLevel(lesson) === filters.level));
   return `${bookmarks ? pageHeading('My learning','Bookmarks','Return to the lessons you’ve saved.') : pageHeading('My learning','Lesson library','Read in historical order or choose a topic to follow across eras.')}
-    ${bookmarks ? '' : `<div class="filter-bar">${optionPills(ERAS,'era','All eras')}<div class="selects"><label>Topic <select data-filter="theme">${['',...themes].map(value => `<option value="${value}" ${value === filters.theme ? 'selected' : ''}>${value || 'All topics'}</option>`).join('')}</select></label><label>Status <select data-filter="status">${['','To read','Completed'].map(value => `<option value="${value}" ${value === filters.status ? 'selected' : ''}>${value || 'All lessons'}</option>`).join('')}</select></label></div></div>`}
+    ${bookmarks ? '' : `<div class="browse-links"><a href="#import">${icon('upload',16)} Import lesson</a><a href="#manage">Manage lessons ${icon('chevron',14)}</a></div><div class="filter-bar">${optionPills(ERAS,'era','All eras')}<div class="selects"><label>Topic <select data-filter="theme">${['',...themes].map(value => `<option value="${escapeHTML(value)}" ${value === filters.theme ? 'selected' : ''}>${escapeHTML(value || 'All topics')}</option>`).join('')}</select></label><label>Status <select data-filter="status">${['','To read','Completed'].map(value => `<option value="${value}" ${value === filters.status ? 'selected' : ''}>${value || 'All lessons'}</option>`).join('')}</select></label><label>Level <select data-filter="level">${['', ...LEVELS].map(value => `<option value="${value}" ${value === filters.level ? 'selected' : ''}>${value || 'All levels'}</option>`).join('')}</select></label></div></div>`}
     <div class="card-grid">${visible.map(lessonCard).join('')}</div>${visible.length ? '' : empty(bookmarks ? 'Save a lesson with its bookmark button to find it here.' : 'No lessons match those filters.')}`;
 }
 
 function philosopherIndex() {
-  const visible = chronological.filter(lesson => !filters.era || filters.era === lesson.era);
-  return `${pageHeading('Encyclopedia','Philosophers','Explore the lives and ideas of ten thinkers in the Western tradition.')}
+  const visible = profiles.filter(({main: person}) => !filters.era || filters.era === person.era);
+  return `${pageHeading('Encyclopedia','Philosophers','Explore the lives and ideas of thinkers in the Western tradition.')}
     <div class="browse-links"><a href="#schools">Schools & movements ${icon('chevron',14)}</a><a href="#timeline">Historical timeline ${icon('chevron',14)}</a><a href="#concepts">Concepts & arguments ${icon('chevron',14)}</a></div>
     <div class="filter-bar">${optionPills(ERAS,'era','All eras')}</div>
-    <div class="card-grid">${visible.map(lesson => `<article class="panel content-card"><span class="tag">${lesson.era}</span><h2><a href="#philosopher/${lesson.id}">${lesson.name}</a></h2><p class="metadata">${lesson.dates} · ${lesson.place}</p><p>${lesson.bio}</p><a class="text-link" href="#philosopher/${lesson.id}">Read profile ${icon('right',16)}</a></article>`).join('')}</div>
-    ${visible.length ? '' : empty('Medieval thinkers appear in the historical timeline and the schools section. Go to the <a href="#timeline">timeline</a>.')}`;
+    <div class="card-grid">${visible.map(({id, main: person}) => `<article class="panel content-card"><span class="tag">${escapeHTML(person.era)}</span><h2><a href="#philosopher/${id}">${escapeHTML(person.name)}</a></h2><p class="metadata">${escapeHTML([person.dates, person.place].filter(Boolean).join(' · '))}</p><p>${escapeHTML(person.bio)}</p><a class="text-link" href="#philosopher/${id}">Read profile ${icon('right',16)}</a></article>`).join('')}</div>
+    ${visible.length ? '' : empty('There are no philosopher profiles in this era. Go to the <a href="#timeline">timeline</a>.')}`;
 }
 
 function glossary(group) {
@@ -228,49 +253,79 @@ function historicalTimeline() {
   const entries = timeline.filter(entry => !filters.era || entry.era === filters.era);
   return `${pageHeading('Encyclopedia','Historical timeline','Select an era and expand an event to see how it fits into the history of ideas.')}
     <div class="filter-bar">${optionPills(ERAS,'era','All eras')}</div>
-    <ol class="timeline">${entries.map(entry => `<li><div class="timeline-date">${entry.date}</div><details class="panel"><summary><span><span class="tag">${entry.era}</span><strong>${entry.event}</strong></span>${icon('chevron',18)}</summary><div class="timeline-body"><p>${entry.summary || entry.detail}</p><a class="text-link" href="#${entry.id ? 'lesson/' + entry.id : entry.related}">${entry.id ? 'Read lesson' : 'Explore the connection'} ${icon('right',16)}</a></div></details></li>`).join('')}</ol>`;
+    <ol class="timeline">${entries.map(entry => `<li><div class="timeline-date">${escapeHTML(entry.date)}</div><details class="panel"><summary><span><span class="tag">${entry.era}</span><strong>${escapeHTML(entry.event)}</strong></span>${icon('chevron',18)}</summary><div class="timeline-body"><p>${escapeHTML(entry.summary || entry.detail)}</p><a class="text-link" href="#${entry.id ? 'lesson/' + entry.id : entry.related}">${entry.id ? 'Read lesson' : 'Explore the connection'} ${icon('right',16)}</a></div></details></li>`).join('')}</ol>`;
 }
 
 function relatedLinks(ids) {
-  return `<ul class="related-list">${ids.map(id => `<li><a href="#lesson/${id}">${lessonById[id].title}${icon('right',16)}</a></li>`).join('')}</ul>`;
+  const known = [...new Set(ids)].map(id => lessonById[id]).filter(Boolean);
+  return `<ul class="related-list">${known.map(lesson => `<li><a href="#lesson/${lesson.id}">${escapeHTML(lesson.title)}${icon('right',16)}</a></li>`).join('')}</ul>`;
 }
 
-function philosopher(lesson) {
+function philosopher(profile) {
+  const person = profile.main;
+  const works = profile.lessons.filter(lesson => lesson !== person);
+  const related = profile.lessons.flatMap(lesson => lesson.related).filter(id => !profile.lessons.some(lesson => lesson.id === id) && lessonById[id]);
   return `<a class="text-link back" href="#philosophers">${icon('left',17)} All philosophers</a>
-    ${pageHeading(lesson.era,lesson.name,`${lesson.dates} · ${lesson.place}`)}
-    <section class="panel reading"><h2>Life and work</h2><p>${lesson.bio}</p><h3>${lesson.event}</h3><p>${lesson.date} · ${lesson.summary}</p>${link('lesson/' + lesson.id,'Read the lesson',true)}</section>
-    <section class="panel reading"><h2>Connections</h2>${relatedLinks(lesson.related)}</section>`;
+    ${pageHeading(person.era,person.name,[person.dates,person.place].filter(Boolean).join(' · '))}
+    <section class="panel reading"><h2>Life and work</h2><p>${escapeHTML(person.bio || person.summary)}</p>
+    ${person.event ? `<h3>${escapeHTML(person.event)}</h3><p>${escapeHTML(person.date + ' · ' + person.summary)}</p>` : ''}${link('lesson/' + person.id,'Read the lesson',true)}</section>
+    ${works.length ? `<section class="panel reading"><h2>More lessons</h2>${works.map(lesson => `<section><h3>${escapeHTML(lesson.event || lesson.title)}</h3>${lesson.bio ? `<p>${escapeHTML(lesson.bio)}</p>` : ''}<p>${escapeHTML([lesson.date, lesson.summary].filter(Boolean).join(' · '))}</p>${link('lesson/' + lesson.id,lesson.title)}</section>`).join('')}</section>` : ''}
+    ${related.length ? `<section class="panel reading"><h2>Connections</h2>${relatedLinks(related)}</section>` : ''}`;
+}
+
+function references(items, find) {
+  return `<ul class="related-list">${items.map(value => {
+    const result = find(value);
+    return `<li>${result ? `<a href="#${result.url}">${escapeHTML(result.title)}${icon('right',16)}</a>` : escapeHTML(value)}</li>`;
+  }).join('')}</ul>`;
 }
 
 function lessonPage(lesson) {
   const saved = state.bookmarks.includes(lesson.id);
   const completed = state.completed.includes(lesson.id);
+  const personal = !builtInIds.has(lesson.id);
+  const profile = profileById.get(lesson.id);
+  const related = lesson.related.filter(id => id !== lesson.id && lessonById[id]);
+  const philosophers = lesson.relatedPhilosophers || [];
+  const concepts = lesson.concepts || [];
   return `<a class="text-link back" href="#library">${icon('left',17)} Lesson library</a>
-    ${pageHeading(`${lesson.era} · ${lesson.theme} · ${lesson.minutes} min`, lesson.title, lesson.summary)}
-    <div class="reading-actions"><a class="button secondary" href="#philosopher/${lesson.id}">${icon('people',17)} About ${lesson.name}</a>
-    <button class="button secondary" data-action="bookmark" data-id="${lesson.id}" aria-pressed="${saved}" aria-label="Bookmark lesson">${icon('bookmark',18)} ${saved ? 'Bookmarked' : 'Bookmark'}</button></div>
+    ${pageHeading([lesson.era, lesson.theme, personal ? lessonLevel(lesson) : '', lesson.minutes + ' min'].filter(Boolean).join(' · '), lesson.title, lesson.summary)}
+    <div class="reading-actions"><a class="button secondary" href="#philosopher/${profile.id}">${icon('people',17)} About ${escapeHTML(lesson.name)}</a>
+    <button class="button secondary" data-action="bookmark" data-id="${lesson.id}" aria-pressed="${saved}" aria-label="Bookmark lesson">${icon('bookmark',18)} ${saved ? 'Bookmarked' : 'Bookmark'}</button>
+    <button class="button secondary" data-action="export-lesson" data-id="${lesson.id}">${icon('download',17)} Export lesson</button>
+    ${personal ? '<a class="button secondary" href="#edit/' + lesson.id + '">Edit lesson</a>' : ''}</div>
     <article class="panel reading">
-      ${lesson.sections.map(([title,body]) => `<section><h2>${title}</h2><p>${body}</p></section>`).join('')}
-      <div class="reflection"><h3>Pause and reflect</h3><p>${lesson.prompt}</p></div>
-      <h3>Primary reading</h3><ul>${lesson.reading.map(item => `<li>${item}</li>`).join('')}</ul>
-      <div class="reading-actions"><button class="button ${completed ? 'secondary' : 'primary'}" data-action="complete" data-id="${lesson.id}" aria-pressed="${completed}">${icon('check',18)} ${completed ? 'Completed · Undo' : 'Mark as complete'}</button>${link('quiz/' + lesson.id,'Take the quiz')}</div>
+      ${lesson.sections.map(([title,body]) => `<section><h2>${escapeHTML(title)}</h2><p class="lesson-copy">${escapeHTML(body)}</p></section>`).join('')}
+      ${lesson.prompt ? `<div class="reflection"><h3>Pause and reflect</h3><p class="lesson-copy">${escapeHTML(lesson.prompt)}</p></div>` : ''}
+      ${lesson.reading.length ? `<h3>Primary reading</h3><ul>${lesson.reading.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul>` : ''}
+      <div class="reading-actions"><button class="button ${completed ? 'secondary' : 'primary'}" data-action="complete" data-id="${lesson.id}" aria-pressed="${completed}">${icon('check',18)} ${completed ? 'Completed · Undo' : 'Mark as complete'}</button>${lesson.quiz.length ? link('quiz/' + lesson.id,'Take the quiz') : ''}</div>
     </article>
     <section class="panel reading"><h2 id="note-title">Personal note</h2><p>Use the reflection question or capture an idea in your own words.</p><form id="note-form" data-id="${lesson.id}"><textarea maxlength="6000" rows="5" aria-labelledby="note-title" placeholder="Write a note…">${escapeHTML(state.notes[lesson.id] || '')}</textarea><button class="button secondary" type="submit">${icon('note',17)} Save note</button><p class="form-status" aria-live="polite"></p></form></section>
-    <section class="panel reading"><h2>Continue the conversation</h2>${relatedLinks(lesson.related)}</section>`;
+    ${related.length || philosophers.length || concepts.length ? `<section class="panel reading"><h2>Continue the conversation</h2>
+      ${related.length ? relatedLinks(related) : ''}
+      ${philosophers.length ? '<h3>Related philosophers</h3>' + references(philosophers, value => {
+        const result = profileById.get(value) || profileByName.get(nameKey(value));
+        return result && {url:'philosopher/' + result.id, title:result.main.name};
+      }) : ''}
+      ${concepts.length ? '<h3>Related concepts</h3>' + references(concepts, value => {
+        const concept = CONCEPTS.find(([title]) => nameKey(title) === nameKey(value));
+        return concept && {url:'concept/' + slug(concept[0]), title:concept[0]};
+      }) : ''}
+    </section>` : ''}`;
 }
 
 function notesPage() {
   const lessons = knownNotes();
   return `${pageHeading('My learning','Personal notes','Your reflections, saved on this device.')}
-    <div class="card-grid">${lessons.map(lesson => `<article class="panel content-card"><span class="tag">${lesson.theme}</span><h2><a href="#lesson/${lesson.id}">${lesson.title}</a></h2><p class="note-preview">${escapeHTML(state.notes[lesson.id])}</p><a class="text-link" href="#lesson/${lesson.id}">Open lesson to edit ${icon('right',16)}</a></article>`).join('')}</div>
+    <div class="card-grid">${lessons.map(lesson => `<article class="panel content-card"><span class="tag">${escapeHTML(lesson.theme)}</span><h2><a href="#lesson/${lesson.id}">${escapeHTML(lesson.title)}</a></h2><p class="note-preview">${escapeHTML(state.notes[lesson.id])}</p><a class="text-link" href="#lesson/${lesson.id}">Open lesson to edit ${icon('right',16)}</a></article>`).join('')}</div>
     ${lessons.length ? '' : empty('Open a lesson to write your first note.')}`;
 }
 
 function quizzes() {
   return `${pageHeading('My learning','Knowledge quizzes','Test your understanding and read the reasoning behind each answer.')}
-    <div class="card-grid">${chronological.map(lesson => {
+    <div class="card-grid">${chronological.filter(lesson => lesson.quiz.length).map(lesson => {
       const score = state.quizzes[lesson.id];
-      return `<article class="panel content-card"><span class="tag">${lesson.theme}</span><h2><a href="#quiz/${lesson.id}">${lesson.name}</a></h2><p>${lesson.quiz.length} questions${score ? ` · Latest score ${score.correct}/${score.total}` : ''}</p><a class="text-link" href="#quiz/${lesson.id}">${score ? 'Retake quiz' : 'Start quiz'} ${icon('right',16)}</a></article>`;
+      return `<article class="panel content-card"><span class="tag">${escapeHTML(lesson.theme)}</span><h2><a href="#quiz/${lesson.id}">${escapeHTML(lesson.name)}</a></h2>${profileById.get(lesson.id).lessons.length > 1 ? `<p>${escapeHTML(lesson.title)}</p>` : ''}<p>${lesson.quiz.length} questions${score ? ` · Latest score ${score.correct}/${score.total}` : ''}</p><a class="text-link" href="#quiz/${lesson.id}">${score ? 'Retake quiz' : 'Start quiz'} ${icon('right',16)}</a></article>`;
     }).join('')}</div>`;
 }
 
@@ -281,9 +336,9 @@ function quizPage(lesson) {
   return `<a class="text-link back" href="#quizzes">${icon('left',17)} All quizzes</a>
     ${pageHeading('Knowledge quiz',lesson.name,lesson.title)}
     <div class="panel reading quiz-panel">${session.finished ? `<h2 tabindex="-1" id="quiz-step">You scored ${session.score} out of ${lesson.quiz.length}</h2><p>${session.saved ? 'Your latest score is recorded in Learning Progress.' : 'This attempt could not be saved on this device.'}</p><div class="reading-actions"><button class="button secondary" data-action="retry-quiz">Try again</button>${link('lesson/' + lesson.id,'Review lesson')}</div>` : `
-      <p class="eyebrow">Question ${session.index + 1} of ${lesson.quiz.length}</p><h2 tabindex="-1" id="quiz-step">${question}</h2>
-      <div class="quiz-answers">${answers.map((answer,index) => `<button class="answer ${session.selected !== null ? (index === correct ? 'correct' : index === session.selected ? 'incorrect' : '') : ''}" data-action="answer" data-index="${index}" ${session.selected !== null ? 'disabled' : ''}><span>${String.fromCharCode(65 + index)}</span>${answer}</button>`).join('')}</div>
-      ${session.selected === null ? '' : `<div class="reflection" aria-live="polite" tabindex="-1" id="quiz-feedback"><h3>${session.selected === correct ? 'Correct' : 'Review the answer'}</h3><p>${explanation}</p></div><button class="button primary" data-action="next-question">${last ? 'See score' : 'Next question'} ${icon('right',17)}</button>`}
+      <p class="eyebrow">Question ${session.index + 1} of ${lesson.quiz.length}</p><h2 tabindex="-1" id="quiz-step">${escapeHTML(question)}</h2>
+      <div class="quiz-answers">${answers.map((answer,index) => `<button class="answer ${session.selected !== null ? (index === correct ? 'correct' : index === session.selected ? 'incorrect' : '') : ''}" data-action="answer" data-index="${index}" ${session.selected !== null ? 'disabled' : ''}><span>${String.fromCharCode(65 + index)}</span>${escapeHTML(answer)}</button>`).join('')}</div>
+      ${session.selected === null ? '' : `<div class="reflection" aria-live="polite" tabindex="-1" id="quiz-feedback"><h3>${session.selected === correct ? 'Correct' : 'Review the answer'}</h3><p>${escapeHTML(explanation)}</p></div><button class="button primary" data-action="next-question">${last ? 'See score' : 'Next question'} ${icon('right',17)}</button>`}
     `}</div>`;
 }
 
@@ -292,9 +347,9 @@ function progressPage() {
   const total = scores.reduce((sum, score) => sum + score.total, 0);
   const correct = scores.reduce((sum, score) => sum + score.correct, 0);
   return `${pageHeading('My learning','Learning progress','See what you’ve finished and where to pick up your studies.')}
-    <div class="stat-grid">${[['book',knownCompleted() + ' / ' + LESSONS.length,'Lessons complete'],['quiz',scores.length,'Quizzes taken'],['chart',total ? Math.round(correct / total * 100) + '%' : '—','Latest quiz accuracy'],['note',knownNotes().length,'Personal notes']].map(([symbol,value,label]) => `<article class="panel stat"><span class="tile-icon">${icon(symbol)}</span><strong>${value}</strong><span>${label}</span></article>`).join('')}</div>
+    <div class="stat-grid">${[['book',knownCompleted() + ' / ' + lessons.length,'Lessons complete'],['quiz',scores.length,'Quizzes taken'],['chart',total ? Math.round(correct / total * 100) + '%' : '—','Latest quiz accuracy'],['note',knownNotes().length,'Personal notes']].map(([symbol,value,label]) => `<article class="panel stat"><span class="tile-icon">${icon(symbol)}</span><strong>${value}</strong><span>${label}</span></article>`).join('')}</div>
     <section class="panel reading"><h2>Study by era</h2>${ERAS.map(era => {
-      const group = LESSONS.filter(lesson => lesson.era === era);
+      const group = lessons.filter(lesson => lesson.era === era);
       const count = group.filter(lesson => state.completed.includes(lesson.id)).length;
       return group.length ? `<div class="era-progress"><span>${era}</span><progress value="${count}" max="${group.length}" aria-label="${era} lesson progress"></progress><strong>${count}/${group.length}</strong></div>` : '';
     }).join('')}</section>
@@ -304,8 +359,8 @@ function progressPage() {
 function settingsPage() {
   return `${pageHeading('My learning','Settings & backup','Manage your appearance and keep a copy of your study data.')}
     <section class="panel reading"><h2>Appearance</h2><p>Choose the mode you prefer for reading.</p><button class="button secondary theme-button" data-action="theme"></button></section>
-    <section class="panel reading"><h2>Back up your studies</h2><p>Notes, bookmarks, quiz scores, and progress stay in this app on this device. Export a JSON backup to Files before changing devices or clearing website data.</p>
-    <p>Restoring a backup replaces the study data currently in this app. Export a copy first if you want to keep it.</p>
+    <section class="panel reading"><h2>Back up your studies</h2><p>Imported lessons, notes, bookmarks, quiz scores, and progress stay on this device. Export a JSON backup to Files before changing devices or clearing website data.</p>
+    <p>A current backup includes personal lessons and study history. Older backups restore study history for built-in lessons and keep your personal library.</p>
     <div class="reading-actions"><button class="button primary" data-action="export">${icon('download',17)} Export backup</button><button class="button secondary" data-action="choose-backup">${icon('upload',17)} Restore backup</button><input type="file" id="backup-file" accept=".json,application/json" hidden></div>
     <p id="backup-status" class="form-status" aria-live="polite"></p>${storageIssue ? '<p class="form-status">The app had trouble reading or writing browser storage.</p>' : ''}</section>
     <section class="panel reading"><h2>Install on iPhone</h2><p>Open the published site in Safari. Tap Share, then Add to Home Screen. Turn on Open as Web App if that switch appears, then tap Add. Open the Home Screen app once while you’re online and wait for “Available offline” in the footer.</p></section>`;
@@ -317,13 +372,14 @@ function missing() {
 
 function render() {
   const [page,id] = route;
-  const lesson = Object.hasOwn(lessonById,id) ? lessonById[id] : null;
+  const lesson = id ? lessonById[id] : undefined;
+  const profile = profileById.get(route.slice(1).join('/'));
   const views = {
     home: dashboard, library: () => library(page), bookmarks: () => library(page),
     philosophers: philosopherIndex, schools: () => glossary(page), concepts: () => glossary(page),
     school: () => glossaryDetail(page,id), concept: () => glossaryDetail(page,id), timeline: historicalTimeline,
-    philosopher: () => lesson ? philosopher(lesson) : missing(), lesson: () => lesson ? lessonPage(lesson) : missing(),
-    quizzes, quiz: () => lesson ? quizPage(lesson) : missing(), notes: notesPage, progress: progressPage, settings: settingsPage
+    philosopher: () => profile ? philosopher(profile) : missing(), lesson: () => lesson ? lessonPage(lesson) : missing(),
+    quizzes, quiz: () => lesson?.quiz.length ? quizPage(lesson) : missing(), notes: notesPage, progress: progressPage, settings: settingsPage, import: importPage, manage: lessonManagerPage, edit: () => editLessonPage(id)
   };
   renderNavigation(page);
   main.innerHTML = Object.hasOwn(views,page) ? views[page]() : missing();
@@ -334,27 +390,18 @@ function render() {
 function navigate(initial = false) {
   const raw = location.hash === '#main' ? '' : location.hash.slice(1);
   const next = (raw || 'home').split('/');
-  if (route[0] !== next[0]) filters = {era: '', theme: '', status: ''};
+  if (route[0] !== next[0]) filters = {era: '', theme: '', status: '', level: ''};
   route = next;
+  importDraft = undefined;
   if (overlay.open) overlay.close();
   if (next[0] === 'quiz') quizSession = {index: 0, selected: null, score: 0, finished: false, saved: false};
-  if (next[0] === 'lesson' && Object.hasOwn(lessonById,next[1]) && state.last !== next[1]) save({...state,last: next[1]});
+  if (next[0] === 'lesson' && next[1] && Object.hasOwn(lessonById,next[1]) && state.last !== next[1]) save({...state,last: next[1]});
   render();
   if (!initial) {
     window.scrollTo(0,0);
     main.focus({preventScroll:true});
   }
 }
-
-const searchItems = [
-  ...LESSONS.flatMap(lesson => [
-    {category:'Lessons', title:lesson.title, description:lesson.summary, url:'lesson/' + lesson.id, terms:[lesson.name,lesson.era,lesson.theme,lesson.sections,lesson.reading]},
-    {category:'Philosophers', title:lesson.name, description:lesson.bio, url:'philosopher/' + lesson.id, terms:[lesson.era,lesson.place,lesson.dates]}
-  ]),
-  ...SCHOOLS.map(([title,era,description]) => ({category:'Schools', title, description, url:'school/' + slug(title), terms:[era]})),
-  ...CONCEPTS.map(([title,theme,description]) => ({category:'Concepts', title, description, url:'concept/' + slug(title), terms:[theme]}))
-];
-const normalize = value => String(value).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
 function showDialog(content) {
   focusBeforeDialog = document.activeElement;
@@ -382,37 +429,44 @@ function updateSearch() {
     terms.every(term => normalize([item.title,item.description,item.terms]).includes(term)));
   document.querySelector('#search-categories').innerHTML = ['all','Lessons','Philosophers','Schools','Concepts'].map(category => `<button data-action="search-filter" data-value="${category}" aria-pressed="${category === searchCategory}">${category === 'all' ? 'All' : category}</button>`).join('');
   document.querySelector('#search-count').textContent = `${matches.length} ${matches.length === 1 ? 'result' : 'results'}`;
-  document.querySelector('#search-results').innerHTML = matches.map(item => `<a href="#${item.url}" class="search-result"><div><span class="tag">${item.category}</span><strong>${item.title}</strong><span>${item.description}</span></div>${icon('chevron',17)}</a>`).join('');
+  document.querySelector('#search-results').innerHTML = matches.map(item => `<a href="#${item.url}" class="search-result"><div><span class="tag">${item.category}</span><strong>${escapeHTML(item.title)}</strong><span>${escapeHTML(item.description)}</span></div>${icon('chevron',17)}</a>`).join('');
 }
 
 function showMore() {
   showDialog(`${dialogHeader('Study space')}<div class="more-links">${[...sections.flatMap(([, links]) => links), ['settings','settings','Settings & backup']].map(([id,symbol,label]) => `<a href="#${id}">${icon(symbol,19)}${label}${icon('chevron',16)}</a>`).join('')}</div>`);
 }
 
-function exportBackup() {
-  const url = URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));
+function downloadJSON(filename, data) {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
   const anchor = document.createElement('a');
   anchor.href = url;
-  anchor.download = 'philosophy-academy-backup.json';
+  anchor.download = filename;
   document.body.append(anchor);
   anchor.click();
   anchor.remove();
   setTimeout(() => URL.revokeObjectURL(url),15000);
+}
+
+function exportBackup() {
+  downloadJSON('philosophy-academy-backup.json', state);
   document.querySelector('#backup-status').textContent = 'Backup prepared. Check your browser’s Downloads or the Files app.';
 }
 
 async function prepareBackup(file,status) {
   if (!file) return;
   try {
-    if (file.size > 2000000) throw new Error('Choose a backup file smaller than 2 MB.');
+    if (file.size > DATA_FILE_LIMIT) throw new Error('Choose a backup file of 10 MB or less.');
     let data;
-    try { data = JSON.parse(await file.text()); }
+    try { data = JSON.parse((await file.text()).replace(/^\uFEFF/, '')); }
     catch { throw new Error('This file is not valid JSON.'); }
     const backup = validateBackup(data);
     if (!status.isConnected) return;
-    showDialog(`${dialogHeader('Restore this backup?')}<p>This will replace the notes, bookmarks, scores, and progress currently on this device.</p><div class="reading-actions"><button class="button secondary" data-action="close">Cancel</button><button class="button primary" id="restore-confirm">Restore backup</button></div>`);
+    const legacy = data.version === 1;
+    const message = legacy ? 'This older backup restores built-in study history. Your imported lessons and their study history stay on this device.' :
+      'This replaces your personal lesson library, notes, bookmarks, scores, and progress with the contents of the backup.';
+    showDialog(`${dialogHeader('Restore this backup?')}<p>${message}</p><div class="reading-actions"><button class="button secondary" data-action="close">Cancel</button><button class="button primary" id="restore-confirm">Restore backup</button></div>`);
     document.querySelector('#restore-confirm').addEventListener('click', () => {
-      if (!save(backup)) return;
+      if (!save(legacy ? restoreLegacyStudy(backup, state) : backup)) return;
       overlay.close();
       render();
       document.querySelector('#backup-status').textContent = 'Backup restored.';
@@ -508,12 +562,26 @@ document.addEventListener('click', event => {
       document.querySelector('#quiz-step').focus();
       break;
     case 'export': exportBackup(); break;
+    case 'export-lesson':
+      if (lessonById[id]) downloadJSON(id + '.json', lessonById[id]);
+      break;
+    case 'export-library': downloadJSON('philosophy-academy-library.json', {lessons}); break;
+    case 'download-template': downloadLessonTemplate(); break;
+    case 'choose-lessons': document.querySelector('#lesson-file').click(); break;
+    case 'confirm-import': confirmLessonImport(); break;
+    case 'add-editor-row': addEditorRow(value); break;
+    case 'remove-editor-row': removeEditorRow(control); break;
+    case 'delete-lesson': deleteLesson(id); break;
     case 'choose-backup': document.querySelector('#backup-file').click(); break;
   }
 });
 
 document.addEventListener('input', event => {
   if (event.target.id === 'search-input') updateSearch();
+  if (event.target.id === 'import-source' && (importDraft || pendingImportFile)) {
+    clearImportPreview();
+    document.querySelector('#import-status').textContent = 'Preview the updated JSON before importing.';
+  }
 });
 
 document.addEventListener('change', event => {
@@ -521,6 +589,10 @@ document.addEventListener('change', event => {
   if (input.id === 'backup-file') {
     prepareBackup(input.files[0],document.querySelector('#backup-status'));
     input.value = '';
+  } else if (input.id === 'lesson-file') {
+    loadImportFile(input);
+  } else if (input.matches('select[data-import-choice]')) {
+    changeImportChoice(input);
   } else if (input.matches('select[data-filter]')) {
     const filter = input.dataset.filter;
     filters[filter] = input.value;
@@ -531,6 +603,16 @@ document.addEventListener('change', event => {
 
 document.addEventListener('submit', event => {
   const form = event.target;
+  if (form.id === 'import-form') {
+    event.preventDefault();
+    previewImport(document.querySelector('#import-source').value);
+    return;
+  }
+  if (form.id === 'edit-lesson-form') {
+    event.preventDefault();
+    submitLessonEdit(form);
+    return;
+  }
   if (form.id !== 'note-form') return;
   event.preventDefault();
   const note = form.querySelector('textarea').value.trim();
