@@ -1572,6 +1572,1012 @@ const LESSONS = [
       "Even a mistaken view may help expose weaknesses in received opinions."
     ]
   ]
+},
+{
+  "id": "epicurus-death-deprivation",
+  "philosopherId": "epicurus",
+  "name": "Epicurus",
+  "era": "Ancient",
+  "theme": "Ethics",
+  "title": "Death and the Deprivation Argument",
+  "level": "Advanced",
+  "minutes": 10,
+  "summary": "Imagine two equally happy people who fall asleep without fear or pain. One wakes the following morning and lives another forty fulfilling years; the other never wakes.",
+  "sections": [
+    [
+      "The problem",
+      "Imagine two equally happy people who fall asleep without fear or pain. One wakes the following morning and lives another forty fulfilling years; the other never wakes. Neither experiences being dead, yet it seems natural to judge that the second person has lost something. Epicurus challenges this intuition. His philosophy aims to remove unnecessary fear, and fear of death can poison a life long before death arrives. We must distinguish dying, which can involve suffering, from being dead, which on his materialist account involves no sensation. His argument concerns the latter, not a denial that dying can hurt or that bereavement harms survivors."
+    ],
+    [
+      "Reconstructing the argument",
+      "The first premise is that good and evil for a person depend on sensation. The second is that death eliminates sensation. Therefore being dead cannot be good or bad for the deceased. The force of the argument rests on the first premise, not merely on the undeniable observation that a dead person feels nothing. If all welfare consists in experiences, an experience of nonexistence is impossible. But if welfare includes goods other than experiences, or if losing an opportunity can itself be bad, the conclusion no longer follows. This distinction separates an argument about the nature of welfare from a psychological recommendation not to fear an unavoidable event."
+    ],
+    [
+      "The deprivation objection",
+      "Nagel argues that death can be bad comparatively: it deprives someone of goods they would otherwise have enjoyed. Compare the actual life with a relevant possible longer life. The harm is not an unpleasant state after death, but the difference between the lives. Suppose a pianist permanently loses the ability to play while unconscious and never learns what happened. It is at least plausible that an important opportunity was lost even without awareness. The deprivation account also explains why premature death is often judged worse than death following a full life. It does not imply every extension of life is good; the additional years might contain overwhelming suffering."
+    ],
+    [
+      "The timing and symmetry problems",
+      "When is the deprivation bad for its subject? Before death, the person still exists; afterward, there is no subject to experience the harm. Some philosophers locate the harm at death, others evaluate the whole life comparatively, and others deny that every harm needs a precise time. Lucretius adds a symmetry challenge: why fear future nonexistence but not the centuries before birth? A deprivation theorist may reply that an earlier birth could have meant a different person, whereas continued life can preserve identity. Another reply appeals to our asymmetric concern for future opportunities. Neither reply automatically establishes that the asymmetry is rational rather than psychological."
+    ],
+    [
+      "Competing accounts of the good",
+      "Epicurean hedonism evaluates life through pleasure and freedom from distress. Aristotle understands flourishing through excellent activity across a life; Nozick's experience machine challenges whether pleasurable appearances suffice. Both alternatives give us reasons to take lost agency, relationships and achievements seriously even when their absence is not felt. Yet the Epicurean can distinguish valuing future goods now from claiming that their absence constitutes a harm after one ceases to exist. The disagreement is not settled by ordinary emotional reactions alone."
+    ],
+    [
+      "Why it matters",
+      "The practical conclusion may be more modest than either side initially suggests. We can coherently value continued life without imagining death as an endless painful experience. Conversely, removing fear of being dead need not mean treating premature death as insignificant. The philosophical task is to decide whether welfare is entirely experiential and whether counterfactual comparisons can establish harm without a continuing subject. Those questions also arise in debates about betrayal, missed opportunities and whether someone can be wronged without ever knowing it."
+    ]
+  ],
+  "prompt": "Can death be a misfortune even if the person who dies never experiences it?",
+  "reading": [
+    "Epicurus, Letter to Menoeceus §§124–127",
+    "Lucretius, On the Nature of Things III",
+    "Thomas Nagel, Death (1970)"
+  ],
+  "related": [
+    "epicurus",
+    "nozick",
+    "aristotle"
+  ],
+  "quiz": [
+    [
+      "Which premise is most disputed?",
+      [
+        "All personal harms require sensation",
+        "Death ends sensation",
+        "People sometimes fear death"
+      ],
+      0,
+      "The deprivation objection directly challenges experientialism."
+    ],
+    [
+      "What does deprivation compare?",
+      [
+        "Two sensations after death",
+        "Actual life and relevant possible continued life",
+        "Different people's wealth"
+      ],
+      1,
+      "The comparison concerns goods the same person could have had."
+    ],
+    [
+      "What is the timing problem?",
+      [
+        "How long dying takes",
+        "When a harm without a surviving subject occurs",
+        "Whether clocks continue after death"
+      ],
+      1,
+      "The problem concerns locating the harm, not measuring dying."
+    ],
+    [
+      "Who develops the prenatal symmetry argument?",
+      [
+        "Nozick",
+        "Aristotle",
+        "Lucretius"
+      ],
+      2,
+      "Lucretius compares nonexistence before birth and after death."
+    ],
+    [
+      "Which conclusion is compatible with deprivation?",
+      [
+        "Death must feel painful",
+        "Premature death can be bad without being experienced",
+        "Every additional year is necessarily good"
+      ],
+      1,
+      "Lost future goods can matter without posthumous suffering."
+    ]
+  ]
+},
+{
+  "id": "wittgenstein-private-language",
+  "philosopherId": "wittgenstein",
+  "name": "Ludwig Wittgenstein",
+  "era": "Contemporary",
+  "theme": "Language",
+  "title": "The Private Language Argument",
+  "level": "Advanced",
+  "minutes": 10,
+  "summary": "A secret diary written in ordinary English is not a private language in Wittgenstein's technical sense. Other people could in principle learn the code, and the writer can check its use against established rules.",
+  "sections": [
+    [
+      "What private means",
+      "A secret diary written in ordinary English is not a private language in Wittgenstein's technical sense. Other people could in principle learn the code, and the writer can check its use against established rules. The proposed private language is stronger: its words refer to sensations accessible in principle only to one speaker, and the speaker attempts to fix their meaning by attending to those sensations alone. The issue is not whether people have experiences others cannot directly share. It is whether an exclusively private act of association can establish a rule governing future applications of a sign."
+    ],
+    [
+      "The diary experiment",
+      "Suppose you experience a distinctive sensation and write S in a diary. You concentrate on the sensation to associate the sign with it. Tomorrow you experience something and write S again. How do you know that you have applied the sign to the same kind of sensation? You might remember the original experience, but merely appealing to another impression of remembering does not obviously supply a standard independent of your current conviction. If whatever seems correct automatically counts as correct, the contrast between following a rule and failing to follow it disappears. The argument asks what makes the initial association normative rather than merely causal."
+    ],
+    [
+      "Rules and correctness",
+      "A rule is not simply a pattern in what someone happens to do. A person can make a mistake even if confident. An explicit interpretation of a rule may itself need interpretation, so an endless chain of explanations cannot by itself settle what counts as following it. Wittgenstein directs attention toward learned techniques, practices and criteria that give judgments their role. This does not require a person to consult a committee before using a word. Someone alone can calculate correctly because the activity has standards that do not reduce to their present feeling of correctness. The solitary mathematician differs from the imagined speaker who has no such distinction available."
+    ],
+    [
+      "Pain and the beetle",
+      "Ordinary pain language poses a tempting objection: surely only I feel my pain. Wittgenstein does not infer that sensations are unreal. His example of boxes whose contents nobody else can inspect asks whether the hidden object is what gives a shared word its meaning. A word can have a stable use in activities of expressing pain, requesting help, describing injuries and learning distinctions even if experiences differ. The point concerns the grammar of sensation language, not a scientific claim that sensations are identical between people. Public criteria are not necessarily conclusive evidence for every individual experience."
+    ],
+    [
+      "Objections and interpretations",
+      "A critic may propose a reliable inner recognitional capacity, analogous to recognizing a face. The challenge is explaining what counts as reliable or mistaken without simply restating that it seems right. Some interpreters argue that Wittgenstein requires a community; others understand him as requiring standards of practice that need not involve other people on each occasion. Kripke's influential skeptical reading presents a broader problem about what fixes meaning across future applications, but it is disputed whether this is Wittgenstein's own conclusion. We should not equate the argument with behaviorism or the claim that no solitary person could ever use language."
+    ],
+    [
+      "Connections and significance",
+      "Descartes begins inquiry from first-person certainty; Wittgenstein asks how the concepts used in such inquiry acquire meaning. Ockham's account of general terms challenges unnecessary abstract entities, whereas Wittgenstein examines use rather than offering a rival metaphysical inventory. The later Wittgenstein's method is to inspect concrete linguistic activities instead of assuming that every word names an object. The result is a challenge to a picture of meaning as a private mental item attached to a sign. It matters for philosophy of mind because it distinguishes the privacy of experience from the alleged privacy of the standards that make talk about experience intelligible."
+    ]
+  ],
+  "prompt": "Could a sign have a determinate meaning if nothing could distinguish correct use from apparent correct use?",
+  "reading": [
+    "Wittgenstein, Philosophical Investigations §§198–202, 243–271, 293",
+    "Kripke, Wittgenstein on Rules and Private Language (1982)"
+  ],
+  "related": [
+    "wittgenstein",
+    "descartes",
+    "ockham"
+  ],
+  "quiz": [
+    [
+      "What makes the proposed language private?",
+      [
+        "It uses a secret password",
+        "Its standards depend solely on inaccessible private sensations",
+        "It is spoken quietly"
+      ],
+      1,
+      "Secrecy is not the technical issue."
+    ],
+    [
+      "What is the diary problem?",
+      [
+        "A lack of ink",
+        "The absence of a distinction between seeming right and being right",
+        "Memory never works"
+      ],
+      1,
+      "Correctness must have a role beyond present conviction."
+    ],
+    [
+      "Does the argument deny pain exists?",
+      [
+        "Yes",
+        "Only in animals",
+        "No"
+      ],
+      2,
+      "It investigates meaning, not the existence of sensations."
+    ],
+    [
+      "Why can a solitary calculator follow a rule?",
+      [
+        "Calculation has learned standards",
+        "Every result is correct",
+        "Someone must be watching"
+      ],
+      0,
+      "Solitude is compatible with established standards."
+    ],
+    [
+      "How should Kripke's interpretation be treated?",
+      [
+        "As uncontested",
+        "As an influential but disputed reading",
+        "As unrelated to rules"
+      ],
+      1,
+      "It is influential but not identical by stipulation to Wittgenstein's view."
+    ]
+  ]
+},
+{
+  "id": "quine-underdetermination",
+  "philosopherId": "quine",
+  "name": "W. V. O. Quine",
+  "era": "Contemporary",
+  "theme": "Knowledge",
+  "title": "Underdetermination and the Duhem–Quine Thesis",
+  "level": "Advanced",
+  "minutes": 10,
+  "summary": "Suppose an astronomical theory predicts a planet will appear at a particular position, but observations disagree. The calculation depends on the theory, estimates of initial conditions, assumptions about other bodies and the reliability of instruments.",
+  "sections": [
+    [
+      "A failed prediction",
+      "Suppose an astronomical theory predicts a planet will appear at a particular position, but observations disagree. The calculation depends on the theory, estimates of initial conditions, assumptions about other bodies and the reliability of instruments. The failure tells us that something in the combination is wrong, but not immediately which component. This is a problem about the logic of testing, not a claim that observation is useless. It explains why responsible scientists often investigate equipment and background assumptions before abandoning an otherwise successful theory."
+    ],
+    [
+      "The logical structure",
+      "Let H be the hypothesis, A the auxiliary assumptions and O the predicted observation. If H and A together imply O, then observing not-O licenses the conclusion that H and A are not both true. It does not entail not-H alone. An auxiliary assumption might instead be false. Duhem developed this challenge particularly in the context of physical experiments. Quine generalized the interconnected character of testing to a wider network of beliefs. Their views are related but not interchangeable: Duhem's historical scope and Quine's broader epistemological commitments differ."
+    ],
+    [
+      "Two kinds of underdetermination",
+      "Holist underdetermination concerns which part of a tested conjunction to revise. Contrastive underdetermination concerns whether distinct theories can fit the same available evidence. Sometimes more evidence could settle the disagreement; in stronger cases competing formulations might remain empirically equivalent even in principle. Do not infer the strongest thesis from ordinary temporary uncertainty. A researcher may have multiple compatible explanations today without there being equally successful alternatives forever. Distinguishing these claims is crucial because their implications for scientific realism differ considerably."
+    ],
+    [
+      "Popper and falsification",
+      "Popper argues that scientific claims should expose themselves to possible empirical failure. A universal claim cannot be verified conclusively by a finite sample, but a genuine counterinstance is logically inconsistent with it. The Duhem–Quine problem shows why recognizing a counterinstance in practice requires judgments about instruments and other assumptions. Popper was aware that testing involves methodological choices; he opposed immunizing theories through adjustments that reduce testability. His view remains useful as a norm of critical inquiry even if experiments rarely deliver an isolated logically decisive verdict."
+    ],
+    [
+      "How evidence still constrains us",
+      "Scientists can compare explanations using predictive success, independent tests of auxiliaries, coherence with other established results, explanatory scope and simplicity. A modification that predicts a previously unexpected observation is more impressive than one devised solely to accommodate a known anomaly. Yet these standards can conflict: a simpler theory may have less predictive accuracy, and an elegant theory may be false. There is no general algorithm that guarantees the correct revision. Kuhn emphasizes how shared research practices influence judgments during crises; this does not establish that all judgments are arbitrary."
+    ],
+    [
+      "Realism and the limits of the argument",
+      "A scientific realist may accept that evidence is not deductively sufficient while arguing that the best explanation of sustained predictive success is approximate truth about unobservable structures. An empiricist may instead regard empirical adequacy as sufficient for accepting a theory. Quine's image of a revisable network invites us to evaluate beliefs in their wider setting. The crucial distinction is between being able to preserve a theory by making some adjustment and having good reasons to do so. Underdetermination limits certainty; it need not abolish rational comparison. The lesson is especially valuable when evaluating claims that any evidence against a belief can always be explained away."
+    ]
+  ],
+  "prompt": "When is revising an auxiliary assumption legitimate rather than an attempt to protect a favorite theory?",
+  "reading": [
+    "Duhem, The Aim and Structure of Physical Theory, Part II, chapter VI",
+    "Quine, Two Dogmas of Empiricism §§5–6",
+    "Popper, The Logic of Scientific Discovery"
+  ],
+  "related": [
+    "quine",
+    "popper",
+    "kuhn",
+    "hume"
+  ],
+  "quiz": [
+    [
+      "What follows from a failed joint prediction?",
+      [
+        "The hypothesis alone is false",
+        "At least one tested assumption is false",
+        "All observations are unreliable"
+      ],
+      1,
+      "The conjunction is contradicted, not automatically an individual premise."
+    ],
+    [
+      "What is contrastive underdetermination?",
+      [
+        "Different theories fit the same evidence",
+        "Instruments cannot be tested",
+        "Every theory is false"
+      ],
+      0,
+      "The evidence may not distinguish rivals."
+    ],
+    [
+      "What does Popper emphasize?",
+      [
+        "Final verification",
+        "Risky tests and criticism",
+        "Avoiding predictions"
+      ],
+      1,
+      "Falsifiability requires exposure to possible failure."
+    ],
+    [
+      "What makes a revision especially informative?",
+      [
+        "It only repeats the anomaly",
+        "It prohibits independent tests",
+        "It yields successful novel predictions"
+      ],
+      2,
+      "Novel predictions help distinguish a fruitful adjustment from ad hoc repair."
+    ],
+    [
+      "Does underdetermination prove all theories equally rational?",
+      [
+        "No",
+        "Yes",
+        "Only in physics"
+      ],
+      0,
+      "Comparative evidence and methodological standards still matter."
+    ]
+  ]
+},
+{
+  "id": "leibniz-brute-facts",
+  "philosopherId": "leibniz",
+  "name": "Gottfried Wilhelm Leibniz",
+  "era": "Early Modern",
+  "theme": "Reality",
+  "title": "Necessity, Contingency and Brute Facts",
+  "level": "Advanced",
+  "minutes": 10,
+  "summary": "We explain a broken window by a thrown stone, the throw by someone's action, and the action by earlier circumstances. Leibniz asks whether such explanations ultimately answer why there is a world in which any of these events occur.",
+  "sections": [
+    [
+      "The question behind explanations",
+      "We explain a broken window by a thrown stone, the throw by someone's action, and the action by earlier circumstances. Leibniz asks whether such explanations ultimately answer why there is a world in which any of these events occur. The question is not simply what happened before the earliest physical event. Even an eternal universe would raise the issue of why that universe exists rather than another possible arrangement or none. This moves from ordinary causal explanation toward a metaphysical demand for a sufficient reason."
+    ],
+    [
+      "Two kinds of truth",
+      "A necessary truth could not have been false. In Leibniz's account, truths of reason are grounded in principles such as noncontradiction. A contingent truth is true but its opposite is possible without contradiction. Leibniz distinguishes the fact that an event has an explanation from the claim that its opposite is impossible. He allows that a reason can incline a choice without making the alternative logically contradictory. This distinction becomes difficult when a perfect being is said necessarily to choose the best world: if the reasons determine the choice uniquely, in what sense could another world exist? Interpreters disagree about how successfully Leibniz preserves contingency."
+    ],
+    [
+      "The sufficient-reason argument",
+      "A simplified reconstruction begins with the claim that every contingent fact has a sufficient reason. The existence of the contingent world is itself treated as a contingent fact. Its complete reason cannot consist merely in another unexplained contingent fact. Leibniz therefore seeks a necessary ground, whose existence does not depend on a further contingent cause. This is a cosmological argument in the sense that it proceeds from the world's existence, not from an empirical estimate of its age. Further reasoning is required to identify the ground with a personal, perfect God; the bare argument does not establish every theological attribute."
+    ],
+    [
+      "Can the principle be justified?",
+      "The principle is attractive because inquiry routinely asks why one outcome occurred rather than another. But success in explaining many facts does not deductively establish that all facts must have explanations. An argument that unexplained facts are impossible might itself presuppose the principle. A defender may regard sufficient reason as a fundamental rational commitment or argue that denying it undermines confidence in inquiry. An opponent can distinguish the methodological value of seeking explanations from the metaphysical assertion that reality contains no brute facts. The burden is to establish the stronger claim rather than merely repeat the weaker one."
+    ],
+    [
+      "Infinite regress and alternatives",
+      "Explaining each member of a series through another member might seem sufficient. Hume's Dialogues raises the worry that once individual parts are explained, demanding another cause for the whole may be unnecessary. A Leibnizian can reply that explanations conditional on earlier members leave the existence of the entire structure open. Russell's willingness to treat the universe as simply there challenges this demand directly. Aquinas's essentially ordered causal arguments differ from Leibniz's emphasis on contingent existence and sufficient reason. Spinoza offers a contrasting necessitarian framework in which things follow from the nature of the single substance."
+    ],
+    [
+      "The unresolved cost",
+      "A brute-fact position accepts a stopping point without an ultimate explanation. A necessary-ground position must explain why its proposed ground is genuinely necessary and whether it provides the right kind of explanation for contingent reality. Calling something necessary is not enough to demonstrate necessity. Each view faces a different explanatory cost. This debate helps distinguish a scientific question about physical laws from a metaphysical question about why those laws or any reality obtain. The reasonable conclusion is not that one side is obviously irrational, but that the dispute depends on substantive commitments about explanation and possibility."
+    ]
+  ],
+  "prompt": "Would an explanation of every member of an infinite series explain why that series exists at all?",
+  "reading": [
+    "Leibniz, Monadology §§31–39",
+    "Principles of Nature and Grace §§7–8",
+    "Hume, Dialogues Concerning Natural Religion IX",
+    "Russell and Copleston debate (1948)"
+  ],
+  "related": [
+    "leibniz",
+    "spinoza",
+    "aquinas",
+    "hume"
+  ],
+  "quiz": [
+    [
+      "What is a contingent truth?",
+      [
+        "A truth whose opposite is possible",
+        "A false statement",
+        "A logical contradiction"
+      ],
+      0,
+      "Contingency concerns modal status, not actual falsity."
+    ],
+    [
+      "What does sufficient reason require?",
+      [
+        "Every reason is known",
+        "An explanation why the fact obtains rather than otherwise",
+        "Every event has a prior temporal event"
+      ],
+      1,
+      "The principle concerns explanatory grounds."
+    ],
+    [
+      "Does an eternal universe automatically answer Leibniz?",
+      [
+        "Yes",
+        "Only if infinite",
+        "No"
+      ],
+      2,
+      "An eternal series may still prompt the question why it exists."
+    ],
+    [
+      "What is a brute fact?",
+      [
+        "An unexplained fact with no further explanation",
+        "A logically false fact",
+        "A fact about animals"
+      ],
+      0,
+      "The brute-fact view denies a universal demand for further explanation."
+    ],
+    [
+      "What remains after positing a necessary ground?",
+      [
+        "Nothing to establish",
+        "A demonstration of its necessity and explanatory role",
+        "A calculation of the universe's age"
+      ],
+      1,
+      "The proposed ground must be independently defended."
+    ]
+  ]
+},
+{
+  "id": "chalmers-mary-zombies",
+  "philosopherId": "chalmers",
+  "name": "David Chalmers",
+  "era": "Contemporary",
+  "theme": "Mind",
+  "title": "Mary’s Room and Philosophical Zombies",
+  "level": "Advanced",
+  "minutes": 10,
+  "summary": "A neuroscientist can describe how light stimulates receptors, how neural networks distinguish wavelengths and how a person reports seeing red. Chalmers asks why these processes are accompanied by subjective experience at all.",
+  "sections": [
+    [
+      "The explanatory gap",
+      "A neuroscientist can describe how light stimulates receptors, how neural networks distinguish wavelengths and how a person reports seeing red. Chalmers asks why these processes are accompanied by subjective experience at all. The explanatory gap is not simply a missing detail about the mechanisms of perception. It concerns whether a complete account of physical structure and function would logically or metaphysically settle the facts about what experience feels like. Two thought experiments bring different aspects of this issue into focus: Frank Jackson's Mary and Chalmers's philosophical zombie."
+    ],
+    [
+      "Mary's knowledge argument",
+      "Mary is a scientist who has learned all the physical information about color vision while living in a black-and-white environment. When she first sees a red object, it seems she learns something: what red looks like. The argument begins by supposing that before release she knows all physical facts. If she acquires a new factual truth afterward, then not all truths are physical facts. The crucial issue is whether her new epistemic achievement is factual knowledge of a previously unknown fact, rather than an ability, acquaintance or new way of representing something she already knew. Jackson himself later rejected his original anti-physicalist conclusion."
+    ],
+    [
+      "The ability and concept responses",
+      "One physicalist reply holds that Mary gains abilities such as recognizing, remembering and imagining red experiences. Another grants that she gains knowledge in a new experiential mode but denies that the fact known is nonphysical. Someone can know that a person is a particular individual under one description yet discover the same identity under another. Phenomenal-concept approaches attempt to explain why first-person concepts seem independent of physical descriptions even if both pick out physical properties. Critics argue that these replies may merely rename the gap rather than explain why experience occurs."
+    ],
+    [
+      "The zombie argument",
+      "A philosophical zombie is a hypothetical complete physical duplicate of a conscious human, including its behavior and verbal reports, but lacking phenomenal experience. The argument is not that actual people are zombies. Its proposed structure is that such a duplicate is ideally conceivable, that the relevant conceivability entails metaphysical possibility, and that a possible physical duplicate without experience contradicts physicalism's claim that physical facts necessitate phenomenal facts. Each step is contestable. A description that seems coherent may conceal a contradiction or an identity discoverable only through investigation. Chalmers develops a sophisticated account of conceivability rather than relying on casual imagination."
+    ],
+    [
+      "What alternative theories offer",
+      "Reductive physicalism seeks an account on which phenomenal facts are constituted by or reducible to physical facts. Nonreductive physicalist approaches vary and may accept explanatory limits without adding independent fundamental properties. Property dualism treats phenomenal properties as distinct and may posit fundamental psychophysical laws. Panpsychist theories locate experiential or proto-experiential aspects at a fundamental level, but face the combination problem of explaining unified consciousness. Dennett-style approaches challenge assumptions about ineffable private qualia and ask whether functional and interpretive explanations exhaust the legitimate questions. These positions should not be collapsed into a simple choice between brain science and immaterial souls."
+    ],
+    [
+      "Why the arguments remain open",
+      "Mary tests the relation between kinds of knowledge; zombies test the modal dependence of experience on the physical. Neither is an experimental demonstration of a nonphysical substance. A physicalist can accept an epistemic gap while denying an ontological gap. A dualist must explain how phenomenal properties fit into a causal account of the world, especially if physical events already have sufficient physical causes. The strongest assessment separates what the thought experiments reveal about our concepts from what they establish about reality. The question is whether a complete explanation must make consciousness intelligible from physical facts alone, or whether consciousness belongs among the fundamental facts that explanation presupposes."
+    ]
+  ],
+  "prompt": "If Mary gains something when seeing red, what exactly must that something be for physicalism to be false?",
+  "reading": [
+    "Jackson, Epiphenomenal Qualia (1982)",
+    "Chalmers, The Conscious Mind chapter 3",
+    "Lewis, What Experience Teaches (1988)"
+  ],
+  "related": [
+    "chalmers",
+    "descartes",
+    "wittgenstein"
+  ],
+  "quiz": [
+    [
+      "Who introduced Mary?",
+      [
+        "David Chalmers",
+        "Frank Jackson",
+        "René Descartes"
+      ],
+      1,
+      "Jackson formulated the knowledge argument."
+    ],
+    [
+      "What does the ability reply claim?",
+      [
+        "Mary acquires practical abilities",
+        "Mary already saw red",
+        "Colors are unreal"
+      ],
+      0,
+      "New abilities need not imply new nonphysical facts."
+    ],
+    [
+      "What defines a philosophical zombie?",
+      [
+        "Unusual behavior",
+        "A physical duplicate without phenomenal experience",
+        "A person without memory"
+      ],
+      1,
+      "The hypothetical duplicate preserves physical and behavioral facts."
+    ],
+    [
+      "Which inference is disputed?",
+      [
+        "Experience implies reporting",
+        "Conceivability entails the relevant possibility",
+        "Physical systems have structure"
+      ],
+      1,
+      "The modal bridge requires argument."
+    ],
+    [
+      "What is the combination problem associated with?",
+      [
+        "Panpsychism",
+        "Utilitarianism",
+        "Nominalism"
+      ],
+      0,
+      "It concerns how fundamental experiential aspects form unified subjects."
+    ]
+  ]
+},
+{
+  "id": "descartes-cartesian-circle",
+  "philosopherId": "descartes",
+  "name": "René Descartes",
+  "era": "Early Modern",
+  "theme": "Knowledge",
+  "title": "The Cartesian Circle",
+  "level": "Advanced",
+  "minutes": 10,
+  "summary": "Descartes's methodological doubt is more demanding than everyday caution. He considers whether even apparently obvious reasoning might be unreliable under a radical skeptical hypothesis.",
+  "sections": [
+    [
+      "From doubt to a foundation",
+      "Descartes's methodological doubt is more demanding than everyday caution. He considers whether even apparently obvious reasoning might be unreliable under a radical skeptical hypothesis. The cogito survives because the attempt to doubt one's existence as a thinker confirms that existence while the thought occurs. But a moment of self-certainty does not automatically guarantee mathematics, the existence of an external world or the reliability of memory. Descartes needs a way to extend certainty beyond that immediate act. His proposed route through the existence of a nondeceiving God gives rise to the Cartesian Circle."
+    ],
+    [
+      "The apparent circularity",
+      "In the Third Meditation, Descartes uses ideas and principles he takes to be clearly and distinctly perceived to argue for God's existence. He subsequently appeals to God's perfection and nondeceptiveness to vindicate the general reliability of clear and distinct perceptions. The apparent circle can be stated as follows: reliable clear and distinct reasoning establishes God; God establishes the reliability of clear and distinct reasoning. If the first step requires the same guarantee supplied only by the second, the proof seems to presuppose what it is meant to establish. This concern was raised by early objectors, including Antoine Arnauld."
+    ],
+    [
+      "Why the circle matters",
+      "Not all circularity is equally problematic. A deductive argument can be valid while assuming its conclusion, but it fails to persuade someone who doubts that conclusion. Descartes's project is especially vulnerable because he seeks a foundation capable of defeating radical doubt. An ordinary argument about the reliability of eyesight may reasonably rely on other faculties. But a proof of the general reliability of reason appears to leave fewer independent resources. The difficulty concerns epistemic justification, not merely arranging the Meditations in a different order or accusing Descartes of an elementary logical mistake."
+    ],
+    [
+      "An influential reply",
+      "Descartes distinguishes the certainty available while directly attending to a clear and distinct perception from the stable knowledge available when one no longer attends to its proof. On one interpretation, present intellectual insight is irresistible or self-warranting; divine assurance is needed for remembered conclusions and the general rule. The argument for God can then employ immediate insights without assuming the later guarantee. This avoids a simple formal circle if the distinction is defensible. A critic asks whether a complex proof can really be apprehended without memory and whether immediate certainty is sufficiently reliable under the original skeptical hypothesis."
+    ],
+    [
+      "Alternative readings and comparisons",
+      "Some interpreters distinguish psychological inability to doubt from objective epistemic justification. Feeling unable to doubt a proposition may not establish its truth. Others argue that the skeptical hypothesis targets only beliefs considered indirectly, leaving certain present insights untouched. These readings change the apparent severity of the circle, so it is misleading to declare the problem conclusively solved or universally fatal. Hume takes a different route by examining the natural formation of beliefs rather than seeking Cartesian certainty. Quine understands justification through a revisable network, which avoids the demand for an absolutely independent starting point but raises questions about circular support of a different kind."
+    ],
+    [
+      "The general lesson",
+      "Any attempt to certify a cognitive method faces a question about which methods are permitted in the certification. A complete external validation of reason seems impossible if every proof must use some reasoning. That observation does not automatically vindicate Descartes's particular theological argument. It does suggest that a modest account of rational trust may be more defensible than a demand for proof from nowhere. The Cartesian Circle remains important because it forces us to distinguish self-evidence, psychological certainty, truth and durable justification. A useful test is to identify exactly which kind of certainty the argument for God requires and which kind the divine guarantee is intended to provide."
+    ]
+  ],
+  "prompt": "Could a method establish its own reliability without relying on that reliability in the proof?",
+  "reading": [
+    "Descartes, Meditations III–V",
+    "Second and Fourth Objections and Replies",
+    "SEP, Descartes’ Epistemology"
+  ],
+  "related": [
+    "descartes",
+    "spinoza",
+    "plato"
+  ],
+  "quiz": [
+    [
+      "What is the apparent circle?",
+      [
+        "God and clear perceptions are used to guarantee one another",
+        "The earth moves in a circle",
+        "The cogito denies thought"
+      ],
+      0,
+      "The concern is mutual epistemic dependence."
+    ],
+    [
+      "Who raised an early objection?",
+      [
+        "Aristotle",
+        "Antoine Arnauld",
+        "John Rawls"
+      ],
+      1,
+      "Arnauld discusses the problem in the Fourth Objections."
+    ],
+    [
+      "What distinction supports a reply?",
+      [
+        "Body versus society",
+        "Present insight versus remembered knowledge",
+        "Pleasure versus pain"
+      ],
+      1,
+      "The guarantee may concern stable knowledge rather than immediate insight."
+    ],
+    [
+      "Does psychological certainty alone establish truth?",
+      [
+        "Always",
+        "Only in mathematics",
+        "Not automatically"
+      ],
+      2,
+      "Confidence and objective justification are distinct."
+    ],
+    [
+      "What is the deeper issue?",
+      [
+        "Whether reasoning can establish its reliability",
+        "Whether Descartes invented geometry",
+        "Whether memory is always false"
+      ],
+      0,
+      "The problem generalizes beyond the theological argument."
+    ]
+  ]
+},
+{
+  "id": "spinoza-necessity-agency",
+  "philosopherId": "spinoza",
+  "name": "Baruch Spinoza",
+  "era": "Early Modern",
+  "theme": "Reality",
+  "title": "Necessity, Agency and Human Freedom",
+  "level": "Advanced",
+  "minutes": 10,
+  "summary": "Suppose someone insults you and you immediately respond angrily. Later you understand why the insult mattered, recognize the person's motives and choose a more constructive response to a similar situation.",
+  "sections": [
+    [
+      "A different concept of freedom",
+      "Suppose someone insults you and you immediately respond angrily. Later you understand why the insult mattered, recognize the person's motives and choose a more constructive response to a similar situation. Both reactions have causes. Yet the second seems freer because it expresses understanding rather than an uncontrolled impulse. Spinoza uses a conception of freedom that does not require an uncaused choice. His account challenges the assumption that determinism must make every distinction between agency and passivity meaningless."
+    ],
+    [
+      "Necessity and substance",
+      "Spinoza's metaphysics holds that finite things are modes of the one infinite substance, God or Nature. Things follow from the necessity of divine nature; they are not independent creations governed by an external chooser. In Ethics I, freedom in its strict sense belongs to what exists and acts from the necessity of its own nature. Human beings are finite and depend on many external causes, so absolute independence is not available to them. The question is whether they can nevertheless become more active through the character of their causal participation."
+    ],
+    [
+      "Why free will seems obvious",
+      "People are conscious of many desires and decisions but ignorant of the causes that produce them. This combination can generate the impression that choices arise independently of causal necessity. Spinoza's famous image of a stone that would believe itself free if conscious of its motion illustrates the gap between awareness of an impulse and understanding its origin. The argument does not show that deliberation is unreal. Deliberation is itself part of the causal order, capable of changing what happens. Determinism should therefore be distinguished from fatalism, according to which the outcome occurs regardless of our efforts."
+    ],
+    [
+      "Action, passion and adequate ideas",
+      "Spinoza calls us active insofar as something follows from our nature of which we are an adequate cause, and passive insofar as we are only a partial cause. In the mental domain, adequate ideas express a fuller understanding of causal relations. Recognizing the causes of an emotion can transform our relationship to it; an affect understood clearly is no longer a passion in precisely the same respect. This is not a promise that reasoning instantly eliminates powerful emotions. In the Ethics, affects are overcome through stronger contrary affects, and finite people remain vulnerable to forces beyond their control. Freedom is a matter of degree."
+    ],
+    [
+      "Objections and rival accounts",
+      "A libertarian about free will might argue that genuine responsibility requires alternative possibilities or an agent's power to originate an action in a stronger sense. Spinoza instead relocates freedom in rational activity. A contemporary compatibilist may similarly distinguish acting from one's reasons from acting under coercion, but need not accept Spinoza's monism or necessitarianism. Stoic thinkers likewise connect freedom with rational judgment, though their metaphysics and ethics differ. Descartes attributes a more extensive role to the will; Leibniz distinguishes necessity from reasons that incline without necessitating. These contrasts help locate Spinoza's distinctive proposal."
+    ],
+    [
+      "Ethical consequences",
+      "Understanding why people act destructively can reduce vindictive hatred without requiring that society tolerate harmful conduct. Protection, education and institutional incentives can still affect behavior. A critic may ask whether this account preserves desert or replaces it with a forward-looking conception of responsibility. Another concern is that rational understanding depends partly on favorable material and social conditions, making freedom unevenly available. The practical value of Spinoza's view is its insistence that knowing causes can expand agency. The unresolved philosophical question is whether this richer form of activity deserves the name freedom if the entire causal order could not have been otherwise."
+    ]
+  ],
+  "prompt": "If understanding the causes of an action changes how it arises, can it increase freedom without making the action uncaused?",
+  "reading": [
+    "Spinoza, Ethics I definitions 7 and proposition 29",
+    "II proposition 48",
+    "III definitions 1–2",
+    "IV preface",
+    "V proposition 3"
+  ],
+  "related": [
+    "spinoza",
+    "descartes",
+    "epictetus",
+    "leibniz"
+  ],
+  "quiz": [
+    [
+      "What is strict freedom for Spinoza?",
+      [
+        "Acting from the necessity of one's own nature",
+        "Acting without any reason",
+        "Choosing randomly"
+      ],
+      0,
+      "Freedom is contrasted with external determination."
+    ],
+    [
+      "Why do people believe choices are uncaused?",
+      [
+        "They understand every cause",
+        "They know desires but often not their causes",
+        "They have no desires"
+      ],
+      1,
+      "Awareness of an impulse differs from causal knowledge."
+    ],
+    [
+      "Does determinism entail fatalism?",
+      [
+        "Yes",
+        "Only for humans",
+        "No"
+      ],
+      2,
+      "Deliberation and action can be causally effective."
+    ],
+    [
+      "What increases activity?",
+      [
+        "Ignorance",
+        "Adequate understanding",
+        "External coercion"
+      ],
+      1,
+      "Adequate ideas support greater activity."
+    ],
+    [
+      "Which claim is not required by contemporary compatibilism?",
+      [
+        "Agency can coexist with determinism",
+        "Spinoza's substance monism",
+        "Reasons can guide action"
+      ],
+      1,
+      "Compatibilism does not entail his entire metaphysics."
+    ]
+  ]
+},
+{
+  "id": "kant-categorical-imperative",
+  "philosopherId": "kant",
+  "name": "Immanuel Kant",
+  "era": "Enlightenment",
+  "theme": "Ethics",
+  "title": "The Categorical Imperative",
+  "level": "Advanced",
+  "minutes": 10,
+  "summary": "A hypothetical imperative gives a requirement conditional on a goal: if you want to pass an examination, study. Someone who abandons that goal can escape the corresponding requirement.",
+  "sections": [
+    [
+      "Why morality cannot depend on preference",
+      "A hypothetical imperative gives a requirement conditional on a goal: if you want to pass an examination, study. Someone who abandons that goal can escape the corresponding requirement. Kant argues that moral obligation is different. The duty not to deceive another person for selfish advantage does not disappear merely because honesty conflicts with one's desires. He therefore seeks a categorical imperative, a principle binding rational agents independently of their contingent preferences. This is not a command to ignore every consequence, but a claim about the source and authority of moral requirements."
+    ],
+    [
+      "Good will and moral worth",
+      "Kant regards a good will as good without qualification. Talents, wealth and even happiness can be used badly if the will directing them is corrupt. An action can conform to duty without being performed from duty. For example, a merchant might charge fair prices only to protect a profitable reputation. The outward action is right, yet its motive may not exemplify the distinctive moral worth of acting because it is one's duty. This does not mean Kant thinks kindness must be emotionally unpleasant. Inclination can coexist with duty; the question is which reason determines the will."
+    ],
+    [
+      "Universal law and maxims",
+      "A maxim is a subjective principle of action, typically specifying circumstances, an action and its purpose. Kant asks whether one can will the maxim as a universal law. Consider promising repayment while intending not to repay in order to obtain money. Universal acceptance of this principle would undermine the practice of credible promising on which the plan relies. This is often explained as a contradiction in conception. Other maxims may describe conceivable worlds that a rational agent cannot consistently will, such as refusing all help to others while potentially needing help oneself. Kant connects these distinctions with perfect and imperfect duties, though details of the test are disputed."
+    ],
+    [
+      "Humanity and autonomy",
+      "The humanity formulation requires treating rational nature, in oneself and others, as an end and never merely as a means. Everyday cooperation uses people as means in an innocuous sense: a customer relies on a baker, who relies on payment. The prohibition concerns treating persons merely as instruments, as in deception that prevents informed participation. Autonomy is not permission to do whatever one wants. It is rational self-legislation according to principles that can apply universally. The kingdom of ends imagines a systematic union of rational beings under shared laws."
+    ],
+    [
+      "Objections and replies",
+      "One objection is that universalization depends on how the maxim is formulated. A self-serving agent might introduce arbitrary qualifications to make wrongdoing appear universalizable. A Kantian must explain why morally relevant descriptions exclude such opportunistic exceptions. Another objection concerns conflicts of duties, illustrated by cases in which truthfulness threatens an innocent person. Kant's own stringent treatment of lying has generated sustained criticism; contemporary Kantians differ in their responses. A third concern is that a focus on duty may neglect relationships, sympathy and the practical consequences of decisions. Defenders reply that respect for persons can support duties of beneficence and attention to circumstances."
+    ],
+    [
+      "Comparison and application",
+      "Mill evaluates actions and rules through their relation to happiness; Kant emphasizes principles that respect rational agents regardless of aggregate benefit. Aristotle examines the virtues and practical judgment involved in flourishing, while Kant focuses on the authority of moral law. Rawls adapts ideas of free and equal persons to political institutions without simply reproducing Kant's ethics. The distinctive question Kant asks is whether the reason for my action could be a reason for anyone similarly situated, and whether my conduct respects others as agents. The test is demanding because it challenges the temptation to make exceptions for oneself rather than merely instructing people to obey existing conventions."
+    ]
+  ],
+  "prompt": "How narrowly may a person describe a maxim before the universalization test becomes a device for rationalizing exceptions?",
+  "reading": [
+    "Kant, Groundwork of the Metaphysics of Morals, Ak. 4:397–421, 429–440",
+    "Critique of Practical Reason"
+  ],
+  "related": [
+    "kant",
+    "mill",
+    "aristotle",
+    "rawls"
+  ],
+  "quiz": [
+    [
+      "What makes an imperative categorical?",
+      [
+        "It depends on a desired goal",
+        "It binds independently of contingent goals",
+        "It concerns only laws of a country"
+      ],
+      1,
+      "Categorical requirements are unconditional in this sense."
+    ],
+    [
+      "What is a maxim?",
+      [
+        "A subjective principle of action",
+        "A consequence calculation",
+        "A legal punishment"
+      ],
+      0,
+      "A maxim describes the agent's principle."
+    ],
+    [
+      "Why is a false promise problematic under universalization?",
+      [
+        "Money is always immoral",
+        "It undermines the practice it relies on",
+        "Promises are physically impossible"
+      ],
+      1,
+      "The universalized strategy defeats its own means."
+    ],
+    [
+      "What does humanity prohibit?",
+      [
+        "Every mutually beneficial exchange",
+        "All use of assistance",
+        "Treating persons merely as means"
+      ],
+      2,
+      "Respect for rational agency matters."
+    ],
+    [
+      "What is Kantian autonomy?",
+      [
+        "Rational self-legislation",
+        "Doing anything desired",
+        "Obedience to every authority"
+      ],
+      0,
+      "Autonomy is governance by rational moral principles."
+    ]
+  ]
+},
+{
+  "id": "plato-tripartite-soul",
+  "philosopherId": "plato",
+  "name": "Plato",
+  "era": "Ancient",
+  "theme": "Ethics",
+  "title": "The Tripartite Soul and Psychic Justice",
+  "level": "Advanced",
+  "minutes": 10,
+  "summary": "The Republic asks whether justice is worth choosing even when injustice brings rewards and escapes punishment. Socrates develops an analogy between the well-ordered city and the well-ordered soul.",
+  "sections": [
+    [
+      "Justice inside a person",
+      "The Republic asks whether justice is worth choosing even when injustice brings rewards and escapes punishment. Socrates develops an analogy between the well-ordered city and the well-ordered soul. Rather than identify justice solely with compliance with external rules, he investigates the structure of the person who acts. A tyrant may appear powerful yet be internally enslaved to uncontrolled desires. To make this claim plausible, Plato needs an account of psychological conflict and an explanation of why a particular organization of motives constitutes a good life."
+    ],
+    [
+      "The three parts",
+      "Reason seeks understanding and deliberates about what is good for the whole person. Appetite encompasses bodily desires and other forms of acquisitive striving. Spirit, often called thumos, concerns anger, indignation, honor and the drive to defend what one takes to be right. These are not straightforward anatomical regions or modern neurological modules. They are explanatory aspects of motivation. Spirit can support reason against appetite, but it can also be shaped by social values into misplaced anger or ambition. Reason itself has characteristic desires, so the distinction is not simply thought on one side and emotion on the other."
+    ],
+    [
+      "The argument from conflict",
+      "Socrates invokes a principle according to which the same thing cannot do or undergo opposites at the same time, in the same respect and in relation to the same object. A thirsty person may want to drink while refusing a drink judged harmful. Plato treats this conflict as evidence for distinguishable motivational sources. The story of Leontius, who both wants to look at corpses and is angry at himself for wanting to do so, helps distinguish spirit from appetite. The argument requires the qualifications about time and respect: a person can want an object for one reason and oppose it for another without formal contradiction."
+    ],
+    [
+      "Virtue and order",
+      "Wisdom belongs to the rational part insofar as it knows what benefits the whole. Courage involves spirit preserving correct judgments about what should be feared. Moderation is an agreement about which part should govern. Justice consists in the parts performing their proper functions without usurping one another's roles. Rational government does not mean eliminating appetites. A well-ordered person satisfies appropriate desires under guidance directed toward the good of the whole. Plato thus presents injustice as a kind of internal disorder, analogous to disease, and justice as a condition of psychic health."
+    ],
+    [
+      "Objections to the psychological argument",
+      "A critic can explain conflict through multiple beliefs or desires within a unified mind without positing three distinct parts. Plato's examples establish differentiation more readily than they establish exactly three fundamental sources. Another concern is whether psychic harmony guarantees ordinary interpersonal justice. A disciplined wrongdoer might pursue a harmful project with apparent consistency. Plato's defender must explain why genuine reason grasps a good that cannot be reduced to efficient pursuit of selfish goals. The connection between psychological order and moral rightness is a substantive argument rather than a definition everyone must accept."
+    ],
+    [
+      "Comparison and significance",
+      "Aristotle also examines reason, desire and weakness of will, but develops an account of virtue through habituation and practical wisdom rather than simply adopting the Republic's tripartition. Later philosophical and psychological theories distinguish competing motivational systems, but resemblance does not establish that they descend directly from Plato or empirically confirm him. The tripartite soul offers an enduring framework for asking whether self-control is suppression, integration or rational government. Its political analogy is more controversial: a model of internal order does not automatically justify a rigid social hierarchy. The philosophical challenge is to explain how the organization of a person's desires connects with the obligations that person owes to others."
+    ]
+  ],
+  "prompt": "Could a harmonious personality still be unjust toward other people?",
+  "reading": [
+    "Plato, Republic IV 436a–444e",
+    "VIII–IX",
+    "Aristotle, Nicomachean Ethics VII"
+  ],
+  "related": [
+    "plato",
+    "plato-gyges",
+    "aristotle"
+  ],
+  "quiz": [
+    [
+      "What does spirit chiefly concern?",
+      [
+        "Mathematical proof",
+        "Anger, honor and indignation",
+        "Hunger alone"
+      ],
+      1,
+      "Spirit is distinguished from appetite and reason."
+    ],
+    [
+      "What qualification matters in the conflict principle?",
+      [
+        "Same time and respect",
+        "Same country",
+        "Same age"
+      ],
+      0,
+      "Opposites must be appropriately qualified."
+    ],
+    [
+      "What is psychic justice?",
+      [
+        "Elimination of appetite",
+        "Each part performing its proper role",
+        "Unlimited gratification"
+      ],
+      1,
+      "Justice concerns ordered functioning."
+    ],
+    [
+      "Which objection challenges the account?",
+      [
+        "People never experience conflict",
+        "All desires are identical",
+        "Harmony may not guarantee interpersonal justice"
+      ],
+      2,
+      "The bridge from internal order to morality needs defense."
+    ],
+    [
+      "Is tripartition a neurological discovery?",
+      [
+        "No",
+        "Yes",
+        "Only in rulers"
+      ],
+      0,
+      "It is a philosophical model of motivation."
+    ]
+  ]
+},
+{
+  "id": "rawls-distributive-fairness",
+  "philosopherId": "rawls",
+  "name": "John Rawls",
+  "era": "Contemporary",
+  "theme": "Politics",
+  "title": "Justice, Liberty and Distributive Fairness",
+  "level": "Advanced",
+  "minutes": 10,
+  "summary": "Rawls asks which principles should govern the major institutions of a society understood as a fair system of cooperation among free and equal citizens. The object of assessment is the basic structure: constitutional rules, economic institutions and the arrangements that shape opportunities across a lifetime.",
+  "sections": [
+    [
+      "The basic structure",
+      "Rawls asks which principles should govern the major institutions of a society understood as a fair system of cooperation among free and equal citizens. The object of assessment is the basic structure: constitutional rules, economic institutions and the arrangements that shape opportunities across a lifetime. This differs from asking how every isolated exchange ought to be conducted. People enter society with unequal natural abilities, family resources and social positions, none of which they chose in advance. Rawls does not argue that these differences must disappear; he argues that their institutional consequences require justification."
+    ],
+    [
+      "The original position revisited",
+      "The original position models fair agreement by depriving representatives of knowledge of their particular social status, talents and comprehensive commitments. They retain general knowledge needed to evaluate institutional arrangements and are concerned with primary goods, including liberties, opportunities and resources useful across diverse life plans. The construction is not a historical contract or an opinion poll. Its purpose is to represent constraints on acceptable reasoning about justice. The argument must still explain why the parties would select Rawls's particular principles rather than an alternative such as average utilitarianism."
+    ],
+    [
+      "The priority structure",
+      "The first principle secures an equal scheme of basic liberties compatible with the same liberties for others. The second requires fair equality of opportunity and permits social and economic inequalities only when they benefit the least advantaged to the greatest extent, subject to the other requirements. The principles have lexical priorities: basic liberties precede the second principle, and fair equality of opportunity precedes the difference principle. Higher income therefore does not by itself justify sacrificing basic political freedoms or accepting discriminatory access to positions. Rawls also emphasizes the fair value of political liberties, not merely their formal declaration."
+    ],
+    [
+      "Applying the difference principle",
+      "Imagine three feasible institutional systems, measured schematically in primary-goods prospects for two representative groups: A yields 30 and 30; B yields 45 and 90; C yields 40 and 150. If the other principles are equally satisfied and these measures adequately represent the relevant prospects, B is preferred because its least advantaged group fares best. This stylized example does not mean Rawls maximizes the income of the single poorest individual. His principle addresses institutional prospects of representative social positions and requires a richer measure than income alone. Nor is it simply a rule for deciding every personal transaction."
+    ],
+    [
+      "Objections and competing theories",
+      "Nozick's entitlement theory evaluates holdings by their history of just acquisition and transfer, challenging institutional patterns that restrict voluntary exchanges. Utilitarianism may allow losses for some people if total welfare increases; Rawls resists sacrificing basic liberties and treating separate persons as interchangeable containers of benefit. Critics also question whether primary goods adequately address disability, different needs or unpaid care. Capability theorists emphasize what people are actually able to do and be. These objections reveal that selecting a metric of advantage is itself a moral choice, not a neutral technical detail."
+    ],
+    [
+      "Justice beyond the simplified example",
+      "Rawls's later work addresses stability under reasonable pluralism: citizens may endorse incompatible religious or philosophical doctrines while sharing a political conception of justice. Political liberalism seeks an overlapping consensus rather than requiring everyone to accept one comprehensive worldview. This adds a question of legitimacy to distributive fairness. A society must be able to justify its coercive institutions to citizens regarded as equals. The strongest use of Rawls's theory is not a slogan about redistribution but a structured test of liberties, opportunity and economic arrangements. Its remaining difficulties concern how to specify fair opportunity, measure advantage, handle incentives and extend the framework to circumstances beyond its initial idealized assumptions."
+    ]
+  ],
+  "prompt": "Would you accept an economic arrangement that increases the income of the least advantaged but makes political influence extremely unequal?",
+  "reading": [
+    "Rawls, A Theory of Justice §§11–17, 24–26, 46",
+    "Justice as Fairness: A Restatement §§13–18",
+    "Nozick, Anarchy, State, and Utopia chapter 7"
+  ],
+  "related": [
+    "rawls",
+    "nozick",
+    "mill",
+    "kant"
+  ],
+  "quiz": [
+    [
+      "What is the main object of Rawlsian justice?",
+      [
+        "Every isolated purchase",
+        "The basic structure of society",
+        "Private tastes"
+      ],
+      1,
+      "The major institutions shape lifetime prospects."
+    ],
+    [
+      "Which has first priority?",
+      [
+        "Total income",
+        "Equal basic liberties",
+        "The largest inheritance"
+      ],
+      1,
+      "Basic liberties have priority over distributive gains."
+    ],
+    [
+      "Which system wins in the stated example?",
+      [
+        "A",
+        "C",
+        "B"
+      ],
+      2,
+      "B gives the least advantaged the highest prospects, assuming other conditions."
+    ],
+    [
+      "What does Nozick emphasize?",
+      [
+        "Historical entitlement",
+        "Maximizing total pleasure",
+        "Eliminating all property"
+      ],
+      0,
+      "Acquisition and transfer matter to his theory."
+    ],
+    [
+      "What is overlapping consensus?",
+      [
+        "Agreement on every religion",
+        "Shared political principles across reasonable doctrines",
+        "A majority vote on truth"
+      ],
+      1,
+      "Political agreement can coexist with comprehensive disagreement."
+    ]
+  ]
 }
 ];
 
