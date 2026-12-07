@@ -1508,6 +1508,70 @@ const LESSONS = [
       "Correct: Whether justice is valued independently of reputation and punishment. A ring grants invisibility, allowing its wearer to act without ordinary detection or punishment. Glaucon argues that people may practice justice unwillingly because they fear suffering injustice."
     ]
   ]
+},
+{
+  "id": "mill-harm-principle",
+  "name": "John Stuart Mill",
+  "dates": "1806–1873",
+  "era": "19th Century",
+  "place": "Britain",
+  "title": "Liberty and the Harm Principle",
+  "theme": "Politics",
+  "minutes": 6,
+  "year": 1859,
+  "date": "1859",
+  "event": "On Liberty",
+  "bio": "Mill defended individual liberty against state coercion and social tyranny.",
+  "summary": "Reconstructed lesson. Examine the limits of legitimate interference with individual freedom.",
+  "sections": [
+    [
+      "Source note",
+      "Reconstructed from the previously identified study topic, not a verbatim transcript."
+    ],
+    [
+      "The harm principle",
+      "Mill argues that coercion against a competent adult is justified to prevent harm to others, not merely because others think the adult's choices are unwise or immoral. Persuasion and criticism remain possible."
+    ],
+    [
+      "Freedom of discussion",
+      "Suppressing an opinion risks suppressing truth or losing the opportunity to understand why a true belief is justified. Mill also values experiments in living as opportunities for individual and social development."
+    ],
+    [
+      "Limits and objections",
+      "The distinction between self-regarding and other-regarding conduct is difficult because actions have indirect effects. Mill's principle does not automatically resolve which harms count or when restrictions are proportionate. Compare Hobbes on security and Rawls on equal basic liberties."
+    ]
+  ],
+  "prompt": "When does a personal choice become a legitimate concern of society?",
+  "reading": [
+    "On Liberty, chapters I–IV"
+  ],
+  "related": [
+    "mill",
+    "hobbes",
+    "rawls"
+  ],
+  "quiz": [
+    [
+      "What is the central justification for coercion under Mill's harm principle?",
+      [
+        "Preventing harm to others",
+        "Protecting competent adults from every unwise choice",
+        "Enforcing majority preferences"
+      ],
+      0,
+      "Mill distinguishes preventing harm to others from paternalistic interference."
+    ],
+    [
+      "Why does Mill defend open discussion?",
+      [
+        "Because all opinions are true",
+        "Because criticism can reveal error and deepen understanding",
+        "Because speech never causes harm"
+      ],
+      1,
+      "Even a mistaken view may help expose weaknesses in received opinions."
+    ]
+  ]
 }
 ];
 
