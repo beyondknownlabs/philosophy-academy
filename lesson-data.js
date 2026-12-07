@@ -79,7 +79,7 @@ function readLessonImport(source) {
   let data;
   try { data = JSON.parse(source.replace(/^\uFEFF/, '')); }
   catch { throw new Error('This is not valid JSON. Check commas, brackets, and double quotes.'); }
-  if (isRecord(data) && [1, 2].includes(data.version) && Array.isArray(data.bookmarks))
+  if (isRecord(data) && [1, 2, 3].includes(data.version) && Array.isArray(data.bookmarks))
     throw new Error('Restore a study backup through Settings & backup.');
   const lessons = Array.isArray(data) ? data : isRecord(data) && Object.hasOwn(data, 'lessons') ? data.lessons : [data];
   if (!Array.isArray(lessons)) throw new Error('Use an array for the lessons field.');

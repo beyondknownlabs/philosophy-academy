@@ -1,6 +1,6 @@
 # Philosophy Academy
 
-A personal study app for Western philosophy. It includes 36 built-in lessons, philosopher profiles, schools and movements, a filterable timeline, concepts and arguments, and quizzes with explanations. The app also tracks bookmarks, notes, lesson completion, and quiz results.
+A personal study app for Western philosophy. It includes 46 built-in lessons, philosopher profiles, schools and movements, a filterable timeline, concepts and arguments, and quizzes with explanations. It includes 230 built-in flashcards, spaced repetition, and tracking for notes, bookmarks, lesson completion, and quiz results.
 
 ## Publish from your iPhone
 
@@ -17,10 +17,10 @@ If the GitHub settings page is hard to navigate, [open the repository’s Pages 
 
 ## Keep your notes and progress
 
-The public site contains the app and its built-in study material. Your imported lessons, notes, bookmarks, lesson completion, and quiz scores stay in local browser storage. There are no accounts, analytics, or uploads. Use the Home Screen app consistently. Safari, the temporary preview, and the installed app can keep separate copies of your study data.
+The public site contains the app and its built-in study material. Your imported lessons, flashcards, review history, notes, bookmarks, lesson completion, and quiz scores stay in local browser storage. There are no accounts, analytics, or uploads. Use the Home Screen app consistently. Safari, the temporary preview, and the installed app can keep separate copies of your study data.
 
 - **Export**: In the app, tap **More → Settings & backup → Export backup**. Find `philosophy-academy-backup.json` in **Files → Downloads** or Safari’s Downloads list. If iOS opens the file in a preview, use **Share → Save to Files**. The JSON includes your notes. Keep it somewhere private, outside the GitHub repository.
-- **Restore**: Open the app where you want to use the data, tap **More → Settings & backup → Restore backup**, select the JSON file from Files, and confirm. A current backup replaces the personal lesson library and study data with those in the file. A version 1 backup restores the built-in lesson history and keeps your personal lessons and their history. Export before switching devices, reinstalling, or clearing website data.
+- **Restore**: Open the app where you want to use the data, tap **More → Settings & backup → Restore backup**, select the JSON file from Files, and confirm. A version 3 backup replaces personal lessons and study data, including flashcards, review settings, schedules, and review history. Version 2 restores lesson and study data while retaining your current flashcards. Version 1 restores built-in study history and also retains personal lessons and their history. Export before switching devices, reinstalling, or clearing website data.
 
 ## Import and manage lessons on iPhone
 
@@ -29,6 +29,29 @@ The public site contains the app and its built-in study material. Your imported 
 3. Tap **Confirm import**. The lessons appear in the library and search. Filter by **Level** to find introductory or advanced lessons. Use the same philosopher name as an existing profile to group lessons there. If a lesson uses a different spelling, choose the built-in profile under **Philosopher and timeline details** in the editor.
 4. Open **Library → Manage lessons** to edit or delete imported lessons. Deleting a personal lesson removes its content from the library. Its study history stays on the device, so reimporting the same ID reconnects it.
 5. Tap **Export lesson** on any lesson or **Export entire library** in Manage lessons to save reusable JSON to Files. These downloads contain lesson content. Use **Settings & backup** to save a separate copy that also includes personal study history.
+
+## Review flashcards on iPhone
+
+Tap **Review** in the bottom navigation or **Flashcards due today** on the dashboard. **Start daily review** queues ready cards, oldest due first, then introduces up to **10 new cards per calendar day** by default. Use **Filter your review** for a philosopher, lesson, era, level, or branch. The new-card allowance is shared across all filters. Change it under **Review settings**. A limit of 0 pauses new cards.
+
+Tap a card to reveal the answer, then rate your recall. **Statistics** shows due cards, new/learning/review stages, recall accuracy, review history, difficult topics, streaks, and progress by philosopher and branch. **Difficult cards** practices cards last rated Again or Hard in a scheduled session. **Practice matching cards** revisits seen cards under your current filters. Both practice modes record activity without rescheduling cards or using the daily new-card allowance.
+
+Use **Review → Card library → Create flashcard** to write a question and answer linked to a lesson. Personal cards support editing and deletion. Edits keep the card ID. Imported lessons with quizzes automatically get cards from their quiz questions, correct answers, and explanations. Reordering questions keeps the generated card IDs, and changing the words in a question creates a new card. If a lesson is removed, its flashcards become unavailable until a lesson with the same ID is restored.
+
+### Scheduling rules
+
+The app uses a local SM-2-style schedule with calendar-day intervals and a short relearning step. Ease starts at 2.5 and stays between 1.3 and 3.5. A daily session shows each queued card once. A relearning card can be reviewed again in another session once its delay expires.
+
+| Rating | Next review |
+| --- | --- |
+| Again | 10 minutes. Reset the success count and move the card to learning. An established review card also loses 0.2 ease and records a lapse. |
+| Hard | A learning card stays in learning and returns the next day. An established card advances by about 1.2×, at least one extra day. Ease drops by 0.15 and the success count stays the same. |
+| Good | Good schedules one day with no prior success, at least six days after one prior success, and then multiplies the previous interval by ease. |
+| Easy | A learning card graduates at four days. An established card advances by about 1.3× the previous interval multiplied by the increased ease. Ease rises by 0.15. |
+
+Day-based reviews become ready at the beginning of their due date in the device’s local calendar. The app computes dates across daylight-saving changes by calendar day. Due today includes overdue cards and any later relearning steps due that same day. Recall accuracy counts Hard, Good, and Easy as recalled on scheduled attempts after a card’s first rating. Streaks count calendar days with any rating, including extra practice.
+
+Built-in card keys are fixed in [flashcard-content.js](flashcard-content.js). One card’s key can be used on different lessons because the full ID also contains the lesson ID. Keep the full ID when adjusting wording so saved review schedules follow the card. The schedule and history work offline with cache version `v6`.
 
 ## Lesson JSON format
 

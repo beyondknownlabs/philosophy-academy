@@ -1,9 +1,10 @@
 // Change VERSION whenever a file in FILES changes. See the README.
-const VERSION = 'v5';
+const VERSION = 'v6';
 const PREFIX = 'philosophy-academy-' + self.registration.scope + '-';
 const CACHE = PREFIX + VERSION;
 const FILES = [
   './index.html', './styles.css', './app.js', './content.js', './manifest.webmanifest',
+  './flashcard-content.js', './flashcard-data.js', './flashcards.js',
   './lesson-data.js', './lesson-manager.js', './lesson-import-template.json',
   './assets/epicurus.webp', './assets/dm-sans.woff2', './assets/playfair.woff2',
   './assets/playfair-italic.woff2', './assets/icon-180.png', './assets/icon-192.png',

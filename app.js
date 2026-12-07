@@ -5,6 +5,7 @@ const icons = {
   home: '<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/>',
   book: '<path d="M12 6c-3-3-6-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-4-1-7-1-10 2Zm0 0v15"/>',
   people: '<circle cx="10" cy="8" r="3"/><path d="M3 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m0-15a3 3 0 0 1 0 6m2 3a4 4 0 0 1 3 4v2"/>',
+  cards: '<rect x="5" y="6" width="15" height="15" rx="2"/><path d="M16 3H5a3 3 0 0 0-3 3v11m7-5h7m-7 4h5"/>',
   layers: '<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   spark: '<path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/>',
@@ -32,17 +33,23 @@ const slug = value => value.toLowerCase().replaceAll(' ', '-');
 const main = document.querySelector('#main');
 const overlay = document.querySelector('#overlay');
 const key = 'philosophy-academy.study.v1';
-let state = {version: 2, theme: 'dark', bookmarks: [], completed: [], notes: {}, quizzes: {}, last: null, importedLessons: []};
+let state = {version: 3, theme: 'dark', bookmarks: [], completed: [], notes: {}, quizzes: {}, last: null, importedLessons: [], flashcards: emptyFlashcards()};
 let storageIssue = false;
 let storedStudyData;
 try {
   storedStudyData = localStorage.getItem(key);
-  if (storedStudyData) state = validateBackup(JSON.parse(storedStudyData));
+  if (storedStudyData) state = validateStudyState(JSON.parse(storedStudyData));
 } catch {
   storageIssue = true;
 }
 
 let lessons, lessonById, chronological, timeline, themes, profiles, profileById, profileByName, searchItems;
+let flashcards, flashcardById;
+
+function refreshFlashcards() {
+  flashcards = makeFlashcards(lessons, state.flashcards.custom);
+  flashcardById = new Map(flashcards.map(card => [card.id, card]));
+}
 
 function refreshCatalog() {
   lessons = [...LESSONS, ...state.importedLessons];
@@ -50,6 +57,7 @@ function refreshCatalog() {
   chronological = [...lessons].sort((a, b) => (a.year ?? Infinity) - (b.year ?? Infinity));
   timeline = [...chronological.filter(lesson => lesson.year !== undefined), ...EXTRA_EVENTS].sort((a, b) => a.year - b.year);
   themes = [...new Set(lessons.map(lesson => lesson.theme))].sort();
+  refreshFlashcards();
   profileById = new Map();
   profileByName = new Map();
   for (const lesson of lessons) {
@@ -86,8 +94,10 @@ function save(next) {
     localStorage.setItem(key, serialized);
     storedStudyData = serialized;
     const catalogChanged = state.importedLessons !== next.importedLessons;
+    const cardsChanged = state.flashcards.custom !== next.flashcards.custom;
     state = next;
     if (catalogChanged) refreshCatalog();
+    else if (cardsChanged) refreshFlashcards();
     storageIssue = false;
     return true;
   } catch {
@@ -99,11 +109,11 @@ function save(next) {
 
 const sections = [
   ['Study space', [['home','home','Dashboard'],['philosophers','people','Philosophers'],['schools','layers','Schools & movements'],['timeline','clock','Historical timeline'],['concepts','spark','Concepts & arguments']]],
-  ['My learning', [['library','book','Lesson library'],['quizzes','quiz','Quizzes'],['bookmarks','bookmark','Bookmarks'],['notes','note','Personal notes'],['progress','chart','Learning progress'],['import','upload','Import lesson'],['manage','settings','Manage lessons']]]
+  ['My learning', [['library','book','Lesson library'],['flashcards','cards','Flashcards'],['quizzes','quiz','Quizzes'],['bookmarks','bookmark','Bookmarks'],['notes','note','Personal notes'],['progress','chart','Learning progress'],['import','upload','Import lesson'],['manage','settings','Manage lessons']]]
 ];
 const labels = Object.fromEntries(sections.flatMap(([, links]) => links.map(([page,, label]) => [page,label])));
-Object.assign(labels, {settings: 'Settings & backup', lesson: 'Lesson library', philosopher: 'Philosophers', school: 'Schools & movements', concept: 'Concepts & arguments', quiz: 'Quizzes', edit: 'Manage lessons'});
-const parentPage = {lesson:'library', philosopher:'philosophers', school:'schools', concept:'concepts', quiz:'quizzes', edit:'manage'};
+Object.assign(labels, {settings: 'Settings & backup', lesson: 'Lesson library', philosopher: 'Philosophers', school: 'Schools & movements', concept: 'Concepts & arguments', quiz: 'Quizzes', edit: 'Manage lessons', 'card-review': 'Flashcards', 'card-library': 'Flashcards', 'card-edit': 'Flashcards', 'card-stats': 'Flashcards'});
+const parentPage = {lesson:'library', philosopher:'philosophers', school:'schools', concept:'concepts', quiz:'quizzes', edit:'manage', 'card-review':'flashcards', 'card-library':'flashcards', 'card-edit':'flashcards', 'card-stats':'flashcards'};
 const brand = `<span class="brand-mark">${icon('temple', 23)}</span><span>Philosophy<span class="brand-subtitle">Academy</span></span>`;
 document.querySelector('#brand').innerHTML = brand;
 document.querySelector('#mobile-brand').innerHTML = brand;
@@ -148,7 +158,7 @@ function renderNavigation(page) {
   const active = parentPage[page] || page;
   document.querySelector('#navigation').innerHTML = sections.map(([label, links]) => `<div class="nav-group"><div class="nav-label">${label}</div>${links.map(([id, symbol, text]) => `<a class="nav-link${active === id ? ' active' : ''}" ${active === id ? 'aria-current="page"' : ''} href="#${id}">${icon(symbol, 18)}<span>${text}</span></a>`).join('')}</div>`).join('') +
     `<a class="nav-link settings-link${page === 'settings' ? ' active' : ''}" ${page === 'settings' ? 'aria-current="page"' : ''} href="#settings">${icon('settings', 18)}<span>Settings & backup</span></a>`;
-  const mobile = [['home','home','Home'],['philosophers','people','Explore'],['library','book','Library'],['progress','chart','Progress']];
+  const mobile = [['home','home','Home'],['philosophers','people','Explore'],['library','book','Library'],['flashcards','cards','Review']];
   document.querySelector('#mobile-nav').innerHTML = mobile.map(([id,symbol,text]) => {
     const selected = active === id || (id === 'philosophers' && ['schools','timeline','concepts'].includes(active));
     return `<a href="#${id}" ${selected ? 'aria-current="page"' : ''}>${icon(symbol)}<span>${text}</span></a>`;
@@ -167,6 +177,7 @@ const knownNotes = () => lessons.filter(lesson => state.notes[lesson.id]);
 function dashboard() {
   const last = state.last ? lessonById[state.last] : undefined;
   const featured = last || lessonById.epicurus;
+  const due = cardTotals(flashcards, state.flashcards.schedule, new Date()).dueToday;
   const topics = [
     ['philosophers','people','Philosophers','Meet the thinkers who shaped the Western tradition.'],
     ['schools','layers','Schools & movements','Follow the traditions and debates that connect them.'],
@@ -191,6 +202,7 @@ function dashboard() {
         <p class="progress-caption"><span>Lessons completed</span><strong>${progressPercent()}%</strong></p>
         <div class="progress-mini"><span>${icon('quiz', 16)} Quizzes taken</span><strong>${knownQuizScores().length}</strong></div>
         <div class="progress-mini"><span>${icon('bookmark', 16)} Bookmarks</span><strong>${lessons.filter(l => state.bookmarks.includes(l.id)).length}</strong></div>
+        <a class="progress-mini dashboard-card-due" href="#flashcards"><span>${icon('cards',16)} Flashcards due today</span><strong>${due}</strong></a>
         <a class="text-link" href="#progress">View progress ${icon('right',16)}</a>
       </section>
     </div>
@@ -298,7 +310,8 @@ function lessonPage(lesson) {
       ${lesson.sections.map(([title,body]) => `<section><h2>${escapeHTML(title)}</h2><p class="lesson-copy">${escapeHTML(body)}</p></section>`).join('')}
       ${lesson.prompt ? `<div class="reflection"><h3>Pause and reflect</h3><p class="lesson-copy">${escapeHTML(lesson.prompt)}</p></div>` : ''}
       ${lesson.reading.length ? `<h3>Primary reading</h3><ul>${lesson.reading.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul>` : ''}
-      <div class="reading-actions"><button class="button ${completed ? 'secondary' : 'primary'}" data-action="complete" data-id="${lesson.id}" aria-pressed="${completed}">${icon('check',18)} ${completed ? 'Completed · Undo' : 'Mark as complete'}</button>${lesson.quiz.length ? link('quiz/' + lesson.id,'Take the quiz') : ''}</div>
+      <div class="reading-actions"><button class="button ${completed ? 'secondary' : 'primary'}" data-action="complete" data-id="${lesson.id}" aria-pressed="${completed}">${icon('check',18)} ${completed ? 'Completed · Undo' : 'Mark as complete'}</button>${lesson.quiz.length ? link('quiz/' + lesson.id,'Take the quiz') : ''}
+      ${flashcards.some(card => card.lessonId === lesson.id) ? link('flashcards/' + lesson.id,'Study flashcards') : ''}</div>
     </article>
     <section class="panel reading"><h2 id="note-title">Personal note</h2><p>Use the reflection question or capture an idea in your own words.</p><form id="note-form" data-id="${lesson.id}"><textarea maxlength="6000" rows="5" aria-labelledby="note-title" placeholder="Write a note…">${escapeHTML(state.notes[lesson.id] || '')}</textarea><button class="button secondary" type="submit">${icon('note',17)} Save note</button><p class="form-status" aria-live="polite"></p></form></section>
     ${related.length || philosophers.length || concepts.length ? `<section class="panel reading"><h2>Continue the conversation</h2>
@@ -359,8 +372,8 @@ function progressPage() {
 function settingsPage() {
   return `${pageHeading('My learning','Settings & backup','Manage your appearance and keep a copy of your study data.')}
     <section class="panel reading"><h2>Appearance</h2><p>Choose the mode you prefer for reading.</p><button class="button secondary theme-button" data-action="theme"></button></section>
-    <section class="panel reading"><h2>Back up your studies</h2><p>Imported lessons, notes, bookmarks, quiz scores, and progress stay on this device. Export a JSON backup to Files before changing devices or clearing website data.</p>
-    <p>A current backup includes personal lessons and study history. Older backups restore study history for built-in lessons and keep your personal library.</p>
+    <section class="panel reading"><h2>Back up your studies</h2><p>Imported lessons, flashcards, review history, and other study data stay on this device. Export a JSON backup to Files before changing devices or clearing website data.</p>
+    <p>A current backup includes your personal library, flashcards, and study history. Older backups keep your current flashcards and review history.</p>
     <div class="reading-actions"><button class="button primary" data-action="export">${icon('download',17)} Export backup</button><button class="button secondary" data-action="choose-backup">${icon('upload',17)} Restore backup</button><input type="file" id="backup-file" accept=".json,application/json" hidden></div>
     <p id="backup-status" class="form-status" aria-live="polite"></p>${storageIssue ? '<p class="form-status">The app had trouble reading or writing browser storage.</p>' : ''}</section>
     <section class="panel reading"><h2>Install on iPhone</h2><p>Open the published site in Safari. Tap Share, then Add to Home Screen. Turn on Open as Web App if that switch appears, then tap Add. Open the Home Screen app once while you’re online and wait for “Available offline” in the footer.</p></section>`;
@@ -379,7 +392,8 @@ function render() {
     philosophers: philosopherIndex, schools: () => glossary(page), concepts: () => glossary(page),
     school: () => glossaryDetail(page,id), concept: () => glossaryDetail(page,id), timeline: historicalTimeline,
     philosopher: () => profile ? philosopher(profile) : missing(), lesson: () => lesson ? lessonPage(lesson) : missing(),
-    quizzes, quiz: () => lesson?.quiz.length ? quizPage(lesson) : missing(), notes: notesPage, progress: progressPage, settings: settingsPage, import: importPage, manage: lessonManagerPage, edit: () => editLessonPage(id)
+    quizzes, quiz: () => lesson?.quiz.length ? quizPage(lesson) : missing(), notes: notesPage, progress: progressPage, settings: settingsPage, import: importPage, manage: lessonManagerPage, edit: () => editLessonPage(id),
+    flashcards: flashcardHome, 'card-library': cardLibrary, 'card-edit': () => cardEditor(id), 'card-review': reviewPage, 'card-stats': flashcardStats
   };
   renderNavigation(page);
   main.innerHTML = Object.hasOwn(views,page) ? views[page]() : missing();
@@ -391,6 +405,13 @@ function navigate(initial = false) {
   const raw = location.hash === '#main' ? '' : location.hash.slice(1);
   const next = (raw || 'home').split('/');
   if (route[0] !== next[0]) filters = {era: '', theme: '', status: '', level: ''};
+  const inCards = page => page === 'flashcards' || Boolean(page?.startsWith('card-'));
+  if (inCards(next[0]) && !inCards(route[0])) cardFilters = {};
+  if (next[0] === 'flashcards' && (next[1] || (route[0] === 'flashcards' && route[1]))) {
+    cardFilters = lessonById[next[1]] ? {lesson: next[1]} : {};
+  }
+  if (route[0] === 'card-review' && next[0] !== 'card-review') reviewSession = undefined;
+  if (next[0] === 'card-stats') historyLimit = 30;
   route = next;
   importDraft = undefined;
   if (overlay.open) overlay.close();
@@ -459,14 +480,17 @@ async function prepareBackup(file,status) {
     let data;
     try { data = JSON.parse((await file.text()).replace(/^\uFEFF/, '')); }
     catch { throw new Error('This file is not valid JSON.'); }
-    const backup = validateBackup(data);
+    const backup = validateStudyState(data);
     if (!status.isConnected) return;
     const legacy = data.version === 1;
-    const message = legacy ? 'This older backup restores built-in study history. Your imported lessons and their study history stay on this device.' :
-      'This replaces your personal lesson library, notes, bookmarks, scores, and progress with the contents of the backup.';
+    const message = legacy ? 'This older backup restores built-in study history. Your imported lessons, flashcards, and their history stay on this device.' :
+      data.version === 2 ? 'This restores the lesson library and study history in the file. Your flashcards, review history, and review settings stay on this device.' :
+      'This replaces your personal library, flashcards, review history, and other study data with the contents of the backup.';
     showDialog(`${dialogHeader('Restore this backup?')}<p>${message}</p><div class="reading-actions"><button class="button secondary" data-action="close">Cancel</button><button class="button primary" id="restore-confirm">Restore backup</button></div>`);
     document.querySelector('#restore-confirm').addEventListener('click', () => {
-      if (!save(legacy ? restoreLegacyStudy(backup, state) : backup)) return;
+      const restored = legacy ? restoreLegacyStudy(backup, state) : backup;
+      if (data.version < 3) restored.flashcards = state.flashcards;
+      if (!save(restored)) return;
       overlay.close();
       render();
       document.querySelector('#backup-status').textContent = 'Backup restored.';
@@ -573,6 +597,30 @@ document.addEventListener('click', event => {
     case 'remove-editor-row': removeEditorRow(control); break;
     case 'delete-lesson': deleteLesson(id); break;
     case 'choose-backup': document.querySelector('#backup-file').click(); break;
+    case 'start-card-review': startFlashcardReview(value); break;
+    case 'end-card-review': endFlashcardReview(); break;
+    case 'reveal-card':
+      if (!reviewSession) break;
+      reviewSession.revealed = true;
+      render();
+      document.querySelector('#revealed-card-answer')?.focus({preventScroll: true});
+      main.querySelector('.review-ratings')?.scrollIntoView({block: 'nearest'});
+      break;
+    case 'rate-card': rateFlashcard(id, value); break;
+    case 'delete-card': deleteCustomFlashcard(id); break;
+    case 'clear-card-filters':
+      cardFilters = {};
+      if (route[0] === 'flashcards' && route[1]) location.hash = 'flashcards';
+      else {
+        render();
+        main.querySelector('#cards-filter-person').focus();
+      }
+      break;
+    case 'more-card-history':
+      historyLimit += 30;
+      render();
+      (main.querySelector('[data-action="more-card-history"]') || main).focus({preventScroll: true});
+      break;
   }
 });
 
@@ -593,6 +641,14 @@ document.addEventListener('change', event => {
     loadImportFile(input);
   } else if (input.matches('select[data-import-choice]')) {
     changeImportChoice(input);
+  } else if (input.matches('select[data-card-filter]')) {
+    const field = input.dataset.cardFilter;
+    cardFilters[field] = input.value;
+    render();
+    const select = main.querySelector('#cards-filter-' + field);
+    const details = select.closest('details');
+    if (details) details.open = true;
+    select.focus({preventScroll: true});
   } else if (input.matches('select[data-filter]')) {
     const filter = input.dataset.filter;
     filters[filter] = input.value;
@@ -611,6 +667,12 @@ document.addEventListener('submit', event => {
   if (form.id === 'edit-lesson-form') {
     event.preventDefault();
     submitLessonEdit(form);
+    return;
+  }
+  if (form.id === 'custom-card-form' || form.id === 'card-settings-form') {
+    event.preventDefault();
+    if (form.id === 'custom-card-form') saveCustomFlashcard(form);
+    else saveReviewSettings();
     return;
   }
   if (form.id !== 'note-form') return;
@@ -634,6 +696,8 @@ overlay.addEventListener('close', () => {
   }
 });
 window.addEventListener('hashchange', () => navigate());
+document.addEventListener('visibilitychange', refreshDueCounters);
+setInterval(refreshDueCounters, 30_000);
 navigate(true);
 
 if ('serviceWorker' in navigator) {
