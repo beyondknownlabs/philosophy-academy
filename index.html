@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#151412">
+  <meta name="description" content="A personal study of philosophy, from ancient Athens to the contemporary mind.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./assets/icon-180.png">
+  <link rel="icon" href="./assets/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Philosophy Academy</title>
+  <script defer src="./content.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="shell">
+    <aside class="sidebar" aria-label="Study navigation">
+      <a class="brand" href="#home" id="brand"></a>
+      <nav id="navigation"></nav>
+      <div class="sidebar-foot"><button class="theme-button" data-action="theme"></button></div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <a class="mobile-brand" href="#home" id="mobile-brand"></a>
+        <span class="breadcrumb" id="breadcrumb"></span>
+        <div class="top-actions">
+          <button id="search-trigger" class="search-trigger" data-action="search"></button>
+          <button class="icon-button mobile-theme" data-action="theme"></button>
+        </div>
+      </header>
+      <main id="main" tabindex="-1"></main>
+      <footer class="footer"><span>Philosophy Academy</span><span id="offline-status"></span></footer>
+    </div>
+  </div>
+  <nav id="mobile-nav" aria-label="Mobile navigation"></nav>
+  <dialog id="overlay"></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript>Enable JavaScript to use Philosophy Academy.</noscript>
+</body>
+</html>
