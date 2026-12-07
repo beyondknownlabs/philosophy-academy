@@ -1,5 +1,5 @@
 // Change VERSION whenever a file in FILES changes. See the README.
-const VERSION = 'v2';
+const VERSION = 'v3';
 const PREFIX = 'philosophy-academy-' + self.registration.scope + '-';
 const CACHE = PREFIX + VERSION;
 const FILES = [
